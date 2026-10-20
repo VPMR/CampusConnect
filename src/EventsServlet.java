@@ -547,7 +547,9 @@ out.println("<p style='font-size:12px;color:#69738b;margin-bottom:10px;'>Event I
                 """);
 
         } catch (Exception e) {
-            log("Unable to load campus events", e);
+            log("Unable to load campus events. Error type: "
+        + e.getClass().getName()
+        + ", message: " + e.getMessage(), e);
             response.sendError(
                     HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
                     "Unable to load events. Please check the server log.");
