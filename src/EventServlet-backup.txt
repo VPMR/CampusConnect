@@ -1,0 +1,60 @@
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.Statement;
+
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+@WebServlet("/events")
+public class EventServlet extends HttpServlet {
+
+    @Override
+    protected void doGet(HttpServletRequest request,
+                         HttpServletResponse response) throws IOException {
+
+        response.setContentType("text/html;charset=UTF-8");
+
+        try (PrintWriter out = response.getWriter()) {
+            out.println("<html><head><title>Campus Events</title>");
+            out.println("<style>");
+            out.println("body{font-family:Arial;background:#f1f5f9;padding:30px}");
+            out.println(".card{background:white;padding:20px;margin:15px;border-radius:10px}");
+            out.println("h1{color:#1d4ed8}");
+            out.println("</style></head><body>");
+            out.println("<h1>Campus Connect - Events</h1>");
+
+            try (Connection con = DBConnection.getConnection();
+                 Statement stmt = con.createStatement();
+                 ResultSet rs = stmt.executeQuery("SELECT * FROM events")) {
+
+                boolean found = false;
+
+                while (rs.next()) {
+                    found = true;
+
+                    out.println("<div class='card'>");
+                    out.println("<h2>" + rs.getString("event_name") + "</h2>");
+                    out.println("<p>" + rs.getString("description") + "</p>");
+                    out.println("<p>Date: " + rs.getDate("event_date") + "</p>");
+                    out.println("<p>Venue: " + rs.getString("venue") + "</p>");
+                    out.println("</div>");
+                }
+
+                if (!found) {
+                    out.println("<p>No events found in the database.</p>");
+                }
+
+            } catch (Exception e) {
+                e.printStackTrace();
+                out.println("<p>Could not load events. Check the database connection and column names.</p>");
+            }
+
+            out.println("</body></html>");
+        }
+    }
+}

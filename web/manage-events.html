@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Events | Campus Connect</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f0f5ff;
+            color: #1e293b;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px #00000010;
+            overflow-x: auto;
+        }
+        h1 { color: #123c69; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+        th { background: #123c69; color: white; }
+        .btn {
+            display: inline-block;
+            padding: 8px 12px;
+            margin: 2px;
+            border: 0;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            color: white;
+        }
+        .edit { background: #2563eb; }
+        .delete { background: #dc2626; }
+        .back { color: #123c69; }
+        #message { margin-top: 15px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Manage Events</h1>
+    <p>View, edit, or delete events stored in the database.</p>
+    <a class="back" href="admin.html">← Back to Admin Dashboard</a>
+
+    <p id="message">Loading events...</p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Event Name</th>
+            <th>Date</th>
+            <th>Venue</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody id="eventRows"></tbody>
+    </table>
+</div>
+
+<script>
+async function loadEvents() {
+    const message = document.getElementById("message");
+    const tbody = document.getElementById("eventRows");
+
+    message.textContent = "Loading events...";
+    tbody.replaceChildren();
+
+    try {
+        const response = await fetch("admin-events");
+
+        if (!response.ok) {
+            throw new Error("Could not load events. Please log in again.");
+        }
+
+        const html = await response.text();
+        const temp = document.createElement("tbody");
+        temp.innerHTML = html;
+
+        for (const row of temp.querySelectorAll("tr")) {
+            const cells = row.querySelectorAll("td");
+
+            if (cells.length < 5) {
+                const messageRow = document.createElement("tr");
+                const cell = document.createElement("td");
+                cell.colSpan = 6;
+                cell.textContent = cells.length
+                    ? cells[0].textContent
+                    : "No events found.";
+                messageRow.appendChild(cell);
+                tbody.appendChild(messageRow);
+                continue;
+            }
+
+            // The servlet returns: ID, name, date, venue, status.
+            const id = cells[0].textContent.trim();
+            const name = cells[1].textContent;
+            const date = cells[2].textContent;
+            const venue = cells[3].textContent;
+            const status = cells[4].textContent;
+
+            const newRow = document.createElement("tr");
+
+            for (const value of [id, name, date, venue, status]) {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                newRow.appendChild(cell);
+            }
+
+            const actions = document.createElement("td");
+
+            const edit = document.createElement("a");
+            edit.className = "btn edit";
+            edit.href = "edit-event.html?id=" + encodeURIComponent(id);
+            edit.textContent = "Edit";
+
+            const del = document.createElement("button");
+            del.type = "button";
+            del.className = "btn delete";
+            del.textContent = "Delete";
+
+            del.addEventListener("click", async function () {
+                if (!confirm("Delete event '" + name + "' (ID " + id + ")?")) {
+                    return;
+                }
+
+                try {
+                    const formData = new URLSearchParams();
+                    formData.set("event_id", id);
+
+                    const deleteResponse = await fetch("delete-event", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded"
+                        },
+                        body: formData.toString()
+                    });
+
+                    if (deleteResponse.redirected) {
+                        window.location.href = deleteResponse.url;
+                        return;
+                    }
+
+                    if (!deleteResponse.ok) {
+                        throw new Error("Could not delete event.");
+                    }
+
+                    message.textContent = "Event deleted successfully.";
+                    await loadEvents();
+
+                } catch (error) {
+                    message.textContent = error.message;
+                }
+            });
+
+            actions.append(edit, del);
+            newRow.appendChild(actions);
+            tbody.appendChild(newRow);
+        }
+
+        if (tbody.children.length === 0) {
+            message.textContent = "No events found.";
+        } else {
+            message.textContent = "Events loaded.";
+        }
+
+    } catch (error) {
+        message.textContent = error.message;
+    }
+}
+
+loadEvents();
+</script>
+</body>
+</html>

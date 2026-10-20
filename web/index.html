@@ -1,0 +1,749 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Connect | Discover Campus Life</title>
+
+<style>
+:root {
+    --navy: #0b1228;
+    --navy-light: #131f3e;
+    --purple: #6257f5;
+    --purple-dark: #4d43dc;
+    --lavender: #f1f0ff;
+    --text: #17213b;
+    --muted: #69738b;
+    --white: #ffffff;
+    --border: #e5e8f2;
+    --shadow: 0 18px 50px rgba(23, 33, 59, .07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: #fafbff;
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+nav {
+    min-height: 76px;
+    padding: 14px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(14px);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+    color: var(--navy);
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    flex-wrap: wrap;
+}
+
+.links a {
+    font-size: 14px;
+    font-weight: 600;
+    color: #505a73;
+    transition: color .2s;
+}
+
+.links a:hover {
+    color: var(--purple);
+}
+
+.links .nav-cta {
+    color: white;
+    padding: 10px 19px;
+    border-radius: 10px;
+    background: var(--purple);
+    box-shadow: 0 5px 15px #6257f533;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 95px 7% 105px;
+    color: white;
+    background:
+        radial-gradient(ellipse at 85% 20%, #5145b955, transparent 36%),
+        radial-gradient(ellipse at 60% 100%, #263e6b66, transparent 45%),
+        linear-gradient(125deg, #091126, #101d3d 70%, #171b46);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    border: 1px solid #ffffff14;
+    border-radius: 50%;
+    right: -100px;
+    top: -160px;
+    box-shadow: 0 0 0 45px #ffffff06, 0 0 0 90px #ffffff04;
+}
+
+.hero-content {
+    max-width: 760px;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 13px;
+    border: 1px solid #ffffff2b;
+    border-radius: 30px;
+    background: #ffffff0c;
+    color: #d6d4ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.eyebrow span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #a59cff;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.1;
+    letter-spacing: -2.5px;
+    max-width: 800px;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    color: #a9a2ff;
+}
+
+.hero p {
+    max-width: 590px;
+    color: #c3cce0;
+    font-size: 17px;
+    margin-bottom: 32px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 21px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s, background .2s, box-shadow .2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: var(--purple);
+    color: white;
+    box-shadow: 0 8px 24px #6257f540;
+}
+
+.btn-primary:hover {
+    background: var(--purple-dark);
+}
+
+.hero .btn-primary {
+    background: #8178ff;
+    color: white;
+}
+
+.btn-outline {
+    color: white;
+    border-color: #ffffff45;
+    background: #ffffff09;
+}
+
+.btn-outline:hover {
+    background: #ffffff15;
+}
+
+.hero-note {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+    color: #c5cee0;
+    font-size: 13px;
+}
+
+.hero-note span::before {
+    content: "✓";
+    color: #aaa3ff;
+    font-weight: 800;
+    margin-right: 7px;
+}
+
+.section {
+    padding: 82px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 42px;
+}
+
+.kicker {
+    color: var(--purple);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.section-heading h2 {
+    font-size: clamp(28px, 4vw, 39px);
+    letter-spacing: -1px;
+    line-height: 1.25;
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.feature-card {
+    padding: 30px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow: 0 8px 28px #18274a07;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: #d2ceff;
+}
+
+.icon-box {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--lavender);
+    color: var(--purple);
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+.feature-card h3 {
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 14px;
+    min-height: 72px;
+    margin-bottom: 22px;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--purple);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.text-link:hover {
+    color: var(--purple-dark);
+}
+
+.registration-section {
+    background: linear-gradient(180deg, #f1f0ff, #fafbff);
+}
+
+.registration-layout {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    border: 1px solid #e5e2ff;
+    border-radius: 22px;
+    overflow: hidden;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.registration-info {
+    padding: 42px 34px;
+    color: white;
+    background:
+        radial-gradient(circle at 100% 0%, #8178ff55, transparent 40%),
+        linear-gradient(150deg, #111c3c, #25225a);
+}
+
+.registration-info .icon-box {
+    background: #ffffff17;
+    color: #d1ccff;
+}
+
+.registration-info h2 {
+    font-size: 29px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.registration-info p {
+    color: #c6cce0;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.benefit {
+    color: #e5e7f5;
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+.benefit span {
+    color: #b6adff;
+    margin-right: 9px;
+}
+
+.registration-card {
+    padding: 40px;
+}
+
+.registration-card h2 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.registration-card > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dfe3ef;
+    border-radius: 9px;
+    color: var(--text);
+    background: #fff;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+input::placeholder {
+    color: #9aa2b6;
+}
+
+input:focus, select:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px #6257f51a;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 13px;
+    text-align: center;
+}
+
+footer {
+    padding: 35px 7%;
+    background: var(--navy);
+    color: white;
+    text-align: center;
+}
+
+footer .logo {
+    color: white;
+}
+
+footer p {
+    color: #aeb8ce;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin-top: 17px;
+}
+
+.footer-links a {
+    color: #c7cde0;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+@media (max-width: 850px) {
+    nav {
+        justify-content: center;
+    }
+
+    .links {
+        justify-content: center;
+        gap: 17px;
+    }
+
+    .hero {
+        padding-top: 75px;
+        padding-bottom: 80px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card p {
+        min-height: 0;
+    }
+
+    .registration-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .registration-info {
+        padding: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    nav {
+        padding: 14px 5%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .links {
+        gap: 12px 16px;
+    }
+
+    .links a {
+        font-size: 12px;
+    }
+
+    .links .nav-cta {
+        padding: 7px 12px;
+    }
+
+    .hero {
+        padding: 60px 6%;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .section {
+        padding: 58px 6%;
+    }
+
+    .feature-card, .registration-card {
+        padding: 24px;
+    }
+
+    .registration-info {
+        padding: 27px 24px;
+    }
+
+    .btn {
+        padding: 12px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html" class="logo">Campus<span>Connect.</span></a>
+
+    <div class="links">
+        <a href="index.html">Home</a>
+        <a href="events">Events</a>
+        <a href="#features">About</a>
+        <a href="#student-registration">Register</a>
+        <a href="admin.html" class="nav-cta">Admin Panel ↗</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow"><span></span> YOUR CAMPUS, CONNECTED</div>
+
+        <h1>Your Campus.<br>Your Community.<br><span>Your Next Big Thing.</span></h1>
+
+        <p>
+            Discover exciting campus events, meet like-minded students,
+            and turn your college experience into something unforgettable.
+            Everything happening on campus, all in one place.
+        </p>
+
+        <div class="actions">
+            <a class="btn btn-primary" href="events">Explore Events &nbsp; →</a>
+            <a class="btn btn-outline" href="#student-registration">Join an Event</a>
+        </div>
+
+        <div class="hero-note">
+            <span>Discover events</span>
+            <span>Register with ease</span>
+            <span>Be part of campus life</span>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="features">
+    <div class="section-heading">
+        <div class="kicker">Everything in one place</div>
+        <h2>Make More of Your Campus Life</h2>
+        <p>From technical competitions to cultural celebrations, find the experiences that bring your campus together.</p>
+    </div>
+
+    <div class="features">
+        <article class="feature-card">
+            <div class="icon-box">✦</div>
+            <h3>Discover Events</h3>
+            <p>Explore campus activities, check event dates and venues, and find something worth being part of.</p>
+            <a class="text-link" href="events">Explore events <span>→</span></a>
+        </article>
+
+        <article class="feature-card">
+            <div class="icon-box">↗</div>
+            <h3>Register in Minutes</h3>
+            <p>Choose your event and submit your student details through a simple, convenient registration form.</p>
+            <a class="text-link" href="#student-registration">Register now <span>→</span></a>
+        </article>
+
+        <article class="feature-card">
+            <div class="icon-box">◎</div>
+            <h3>Manage Campus Events</h3>
+            <p>Give administrators a central place to add events, review event listings, and view student registrations.</p>
+            <a class="text-link" href="admin.html">Open admin panel <span>→</span></a>
+        </article>
+    </div>
+</section>
+
+<section class="section registration-section" id="student-registration">
+    <div class="section-heading">
+        <div class="kicker">Your next experience starts here</div>
+        <h2>Save Your Spot</h2>
+        <p>Complete the form below to register for an available campus event.</p>
+    </div>
+
+    <div class="registration-layout">
+        <div class="registration-info">
+            <div class="icon-box">✦</div>
+            <h2>Be Part of Something Bigger.</h2>
+            <p>Great college memories start with showing up. Find your event and join the campus community.</p>
+
+            <div class="benefit"><span>✓</span> Simple student registration</div>
+            <div class="benefit"><span>✓</span> Events loaded from the database</div>
+            <div class="benefit"><span>✓</span> One place for campus activities</div>
+        </div>
+
+        <div class="registration-card">
+            <h2>Student Registration</h2>
+            <p>Enter your details accurately to register.</p>
+
+            <form id="registrationForm" action="register-student" method="post">
+                <div class="form-group">
+                    <label for="studentName">Full Name</label>
+                    <input type="text" id="studentName" name="studentName"
+                           placeholder="Enter your full name" autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="rollNumber">Roll Number</label>
+                    <input type="text" id="rollNumber" name="rollNumber"
+                           placeholder="Enter your college roll number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="studentEmail"
+                           placeholder="you@example.com" autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventName">Select Event</label>
+                    <select id="eventName" name="eventName" required>
+                        <option value="">Loading events...</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary submit-btn">
+                    Submit Registration &nbsp; →
+                </button>
+
+                <p class="note">Please select an event before submitting your registration.</p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <a href="index.html" class="logo">Campus<span>Connect.</span></a>
+    <p>Bringing students, ideas and campus experiences together.</p>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="events">Events</a>
+        <a href="#features">About</a>
+        <a href="admin.html">Admin</a>
+    </div>
+
+    <p style="margin-top:22px;">© 2026 Campus Connect. All rights reserved.</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const eventSelect = document.getElementById("eventName");
+
+    fetch("event-options")
+        .then(function (response) {
+            if (!response.ok) {
+                throw new Error("Could not load events");
+            }
+            return response.json();
+        })
+        .then(function (events) {
+            eventSelect.innerHTML = "";
+
+            const placeholder = document.createElement("option");
+            placeholder.value = "";
+            placeholder.textContent = events.length
+                ? "Choose an event"
+                : "No events available";
+            eventSelect.appendChild(placeholder);
+
+            if (!Array.isArray(events) || events.length === 0) {
+                return;
+            }
+
+            events.forEach(function (event) {
+                const option = document.createElement("option");
+                option.value = event.event_name;
+                option.textContent = event.event_name;
+                eventSelect.appendChild(option);
+            });
+        })
+        .catch(function (error) {
+            eventSelect.innerHTML = "";
+            const option = document.createElement("option");
+            option.value = "";
+            option.textContent = "Events could not load";
+            eventSelect.appendChild(option);
+
+            console.error("Could not load event options:", error);
+        });
+});
+</script>
+
+</body>
+</html>

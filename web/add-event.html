@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Event | Campus Connect</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0001;
+        }
+
+        h1 {
+            color: #1d4ed8;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 12px;
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Add Campus Event</h1>
+
+        <form action="add-event" method="post">
+            <label for="event_name">Event Name</label>
+            <input type="text" id="event_name"
+                   name="event_name" required>
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description"
+                      rows="4" required></textarea>
+
+            <label for="event_date">Event Date</label>
+            <input type="date" id="event_date"
+                   name="event_date" required>
+
+            <label for="venue">Venue</label>
+            <input type="text" id="venue"
+                   name="venue" required>
+
+            <button type="submit">Save Event</button>
+        </form>
+
+        <a href="events">View All Events</a>
+        <a href="index.html">Back to Home</a>
+    </div>
+</body>
+</html>

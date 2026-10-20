@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Campus Connect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6ff;
+            color: #20243a;
+        }
+
+        header {
+            background: #5146e5;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 { font-size: 25px; }
+        header p { margin-top: 6px; }
+
+        a { text-decoration: none; }
+
+        .home-link {
+            color: white;
+            border: 1px solid white;
+            padding: 10px 16px;
+            border-radius: 8px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .welcome { margin-bottom: 28px; }
+        .welcome h2 { margin-bottom: 10px; font-size: 28px; }
+        .welcome p { color: #666b80; line-height: 1.6; }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 26px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px #0000000d;
+            border: 1px solid #ececff;
+        }
+
+        .emoji { font-size: 36px; margin-bottom: 16px; }
+        .card h3 { margin-bottom: 12px; font-size: 20px; }
+        .card p {
+            color: #666b80;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #5146e5;
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn:hover { background: #3e34c5; }
+
+        .secondary {
+            background: #e9e8ff;
+            color: #5146e5;
+        }
+
+        .secondary:hover { background: #dcd9ff; }
+
+        footer {
+            text-align: center;
+            color: #777b8d;
+            padding: 30px 15px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+
+<header>
+    <div>
+        <h1>Campus Connect</h1>
+        <p>Administrator Dashboard</p>
+    </div>
+
+    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <a class="home-link" href="index.html">Back to Home</a>
+
+        <form action="admin-logout" method="post" style="margin:0;">
+            <button type="submit"
+                    style="color:white; background:#3e34c5;
+                    border:1px solid white; padding:10px 16px;
+                    border-radius:8px; cursor:pointer;">
+                Log Out
+            </button>
+        </form>
+    </div>
+</header>
+
+
+<main>
+    <section class="welcome">
+        <h2>Welcome, Admin! 👋</h2>
+        <p>Manage campus events and student registrations.</p>
+    </section>
+
+    <section class="dashboard">
+
+        <div class="card">
+            <div class="emoji">➕</div>
+            <h3>Add New Event</h3>
+            <p>Create a campus event by entering its name, date, venue and description.</p>
+            <a class="btn" href="add-event.html">Add Event</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🎉</div>
+            <h3>View Events</h3>
+            <p>View events stored in the Campus Connect database.</p>
+            <a class="btn secondary" href="events">View Events</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📋</div>
+            <h3>Student Registrations</h3>
+            <p>View registered students, their roll numbers, email addresses and selected events.</p>
+            <a class="btn" href="view-registrations">View Registrations</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🏠</div>
+            <h3>Homepage</h3>
+            <p>Return to the main website to explore and register for campus events.</p>
+            <a class="btn secondary" href="index.html">Open Homepage</a>
+        </div>
+
+    </section>
+</main>
+
+<footer>
+    &copy; 2026 Campus Connect | College Event Management System
+</footer>
+
+</body>
+</html>

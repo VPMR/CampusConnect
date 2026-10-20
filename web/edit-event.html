@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Event | Campus Connect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f5ff;
+            color: #1e293b;
+        }
+
+        nav {
+            background: #123c69;
+            padding: 18px 8%;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 45px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            color: #123c69;
+            margin-top: 0;
+        }
+
+        p {
+            color: #64748b;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="index.html">Campus Connect</a>
+    </nav>
+
+    <div class="container">
+        <h1>Edit Event</h1>
+        <p>Update the event details below.</p>
+
+        <form id="editForm" method="post">
+            <label for="eventId">Event ID</label>
+            <input type="number" id="eventId" name="event_id"
+                   min="1" required>
+
+            <label for="eventName">Event Name</label>
+            <input type="text" id="eventName" name="event_name"
+                   required>
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description"
+                      required></textarea>
+
+            <label for="eventDate">Event Date</label>
+            <input type="date" id="eventDate" name="event_date"
+                   required>
+
+            <label for="venue">Venue</label>
+            <input type="text" id="venue" name="venue" required>
+
+            <button type="submit">Update Event</button>
+        </form>
+    </div>
+
+    
+<script>
+    const editForm = document.getElementById("editForm");
+    const eventIdInput = document.getElementById("eventId");
+    const eventNameInput = document.getElementById("eventName");
+    const descriptionInput = document.getElementById("description");
+    const eventDateInput = document.getElementById("eventDate");
+    const venueInput = document.getElementById("venue");
+
+    // Load an existing event when the Event ID is entered.
+    eventIdInput.addEventListener("change", async function () {
+        const id = eventIdInput.value.trim();
+
+        if (!id) {
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                "event-options?id=" + encodeURIComponent(id)
+            );
+
+            if (!response.ok) {
+                throw new Error("Event not found. Please check the Event ID.");
+            }
+
+            const event = await response.json();
+
+            eventNameInput.value = event.event_name || "";
+            descriptionInput.value = event.description || "";
+            eventDateInput.value = event.event_date || "";
+            venueInput.value = event.venue || "";
+
+        } catch (error) {
+            alert(error.message);
+        }
+    });
+
+    // Submit the updated event to UpdateEventServlet.
+    editForm.action = "update-event";
+</script>
+</body>
+</html>

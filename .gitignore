@@ -1,0 +1,6 @@
+.env
+db.properties
+*.log
+*.class
+build/
+.vscode/
