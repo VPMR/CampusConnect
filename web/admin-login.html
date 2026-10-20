@@ -183,7 +183,12 @@ footer {
 }
 </style>
 </head>
-
+<script>
+document.getElementById("adminLoginForm").action =
+    window.location.pathname.substring(
+        0, window.location.pathname.lastIndexOf("/")
+    ) + "/admin-login";
+</script>
 <body>
 
 <nav>
@@ -201,7 +206,7 @@ footer {
             Sign in to manage campus events and registrations.
         </p>
 
-        <form action="admin-login" method="post">
+        <form id="adminLoginForm" method="post"></form>
             <label for="username">Username</label>
             <input
                 type="text"
