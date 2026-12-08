@@ -2,15 +2,11 @@
 
 A web-based college event management and student registration system developed as an OOPs and DBMS project.
 
-## Live Website
-
-**[Open Campus Connect](https://campus-connect-g25s.onrender.com)**
-
 ## Project Overview
 
 Campus Connect provides a central platform for students to explore college events and register for them. Administrators can manage event information through an admin interface.
 
-The live website is a **demo**: it runs on sample events held in memory (`src/DemoDatabase.java`), which reset on restart. Set `DEMO_MODE=false` and the `DB_*` variables to use MySQL.
+By default the app runs as a **demo** on sample events held in memory (`src/DemoDatabase.java`), which reset on restart. Set `DEMO_MODE=false` and the `DB_*` variables to use MySQL.
 
 ## Main Features
 
@@ -62,6 +58,6 @@ The app adds any missing columns by itself when it first connects (`src/Database
 
 ## Running the Project
 
-The deployed website can be accessed using the Live Website link above. To run locally, configure Java, Apache Tomcat, MySQL, and the required database connection settings.
+To run locally, configure Java, Apache Tomcat, MySQL, and the required database connection settings.
 
 **Note:** Keep database passwords and other credentials private. Configure them using environment variables rather than committing secrets to GitHub.
