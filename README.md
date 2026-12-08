@@ -10,6 +10,8 @@ A web-based college event management and student registration system developed a
 
 Campus Connect provides a central platform for students to explore college events and register for them. Administrators can manage event information through an admin interface.
 
+The live website is a **demo**: it runs on sample events held in memory (`src/DemoDatabase.java`), which reset on restart. Set `DEMO_MODE=false` and the `DB_*` variables to use MySQL.
+
 ## Main Features
 
 - View college events.
@@ -26,7 +28,7 @@ Campus Connect provides a central platform for students to explore college event
 - **Database:** MySQL
 - **Server:** Apache Tomcat
 - **Deployment:** Render
-- **Cloud Database:** Aiven MySQL
+- **Demo database:** H2 (in memory)
 
 ## Database
 

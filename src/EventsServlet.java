@@ -288,7 +288,7 @@ public class EventsServlet extends HttpServlet {
                 .description {
                     color: var(--muted);
                     font-size: 13px;
-                    margin-top: 17px;
+                    margin: 17px 0 22px;
                     padding-top: 15px;
                     border-top: 1px solid #edf0f7;
                     overflow-wrap: anywhere;
@@ -308,9 +308,20 @@ public class EventsServlet extends HttpServlet {
                     font-weight: 700;
                     text-align: center;
                     transition: background .2s;
-                    position: relative;
-                    top: 17px;
                 }
+
+                .event-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+                .date-box {
+                    width: 58px; padding: 7px 0 8px; border-radius: 12px;
+                    background: #f0efff; color: #5549df; text-align: center; line-height: 1.15;
+                }
+                .date-box b { display: block; font-size: 23px; }
+                .date-box span { font-size: 12px; font-weight: 700; }
+                .event-day { color: var(--muted); font-size: 14px; font-weight: 600; }
+                .event-id { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+                .seat-bar { height: 6px; border-radius: 6px; background: #eceef6; margin: 8px 0 2px; overflow: hidden; }
+                .seat-bar i { display: block; height: 100%; background: var(--purple); border-radius: 6px; }
+                .seat-bar.full i { background: #d97706; }
 
                 .event-action:hover {
                     background: #4d43dc;
@@ -319,7 +330,7 @@ public class EventsServlet extends HttpServlet {
                 .admin-actions {
                     display: flex;
                     gap: 10px;
-                    margin-top: 30px;
+                    margin-top: 12px;
                 }
 
                 .edit-button,
@@ -470,35 +481,46 @@ public class EventsServlet extends HttpServlet {
                 int eventId = rs.getInt("event_id");
 
                 String eventName = escape(rs.getString("event_name"));
-                String eventDate = escape(
-                        String.valueOf(rs.getDate("event_date")));
                 String venue = escape(rs.getString("venue"));
                 String description = escape(rs.getString("description"));
 
                 out.println("<article class='event'>");
                 out.println("<div class='event-top'></div>");
                 out.println("<div class='event-content'>");
-                out.println("<span class='event-label'>CAMPUS EVENT</span>");
-out.println("<p style='font-size:12px;color:#69738b;margin-bottom:10px;'>Event ID: "
-        + eventId + "</p>");
+                java.time.LocalDate day = rs.getDate("event_date").toLocalDate();
+                out.println("<div class='event-head'><div class='date-box'><b>"
+                        + day.getDayOfMonth() + "</b><span>"
+                        + day.format(java.time.format.DateTimeFormatter.ofPattern(
+                            "MMM", java.util.Locale.ENGLISH))
+                        + "</span></div><div class='event-day'>"
+                        + day.format(java.time.format.DateTimeFormatter.ofPattern(
+                            "EEEE", java.util.Locale.ENGLISH))
+                        + "</div></div>");
+                if (isAdmin) {
+                    out.println("<p class='event-id'>Event ID: " + eventId + "</p>");
+                }
                 out.println("<h2>" + eventName + "</h2>");
-
-                out.println("<div class='event-meta'>"
-                        + "<strong>Date</strong><span>" + eventDate
-                        + "</span></div>");
 
                 out.println("<div class='event-meta'>"
                         + "<strong>Venue</strong><span>" + venue
                         + "</span></div>");
 
+                boolean isFull = false;
                 int capacity = rs.getInt("capacity");
                 if (!rs.wasNull()) {
+                    isFull = rs.getInt("taken") >= capacity;
                     int left = Math.max(0, capacity - rs.getInt("taken"));
                     out.println("<div class='event-meta'><strong>Seats</strong>"
                             + "<span>" + (left > 0
                                 ? left + " of " + capacity + " left"
                                 : "Full: join the waitlist")
-                            + "</span></div>");
+                            + "</span></div><div class='seat-bar"
+                            + (left == 0 ? " full" : "") + "'><i style='width:"
+                            + Math.min(100, (capacity - left) * 100 / Math.max(1, capacity))
+                            + "%'></i></div>");
+                } else {
+                    out.println("<div class='event-meta'><strong>Seats</strong>"
+                            + "<span>Open to everyone</span></div>");
                 }
 
                 if (!description.isBlank()) {
@@ -509,7 +531,7 @@ out.println("<p style='font-size:12px;color:#69738b;margin-bottom:10px;'>Event I
                 out.println("<a class='event-action' "
                         + "href='index.html?event=" + eventId
                         + "#student-registration'>"
-                        + "Register for this Event &rarr;</a>");
+                        + (isFull ? "Join the waitlist" : "Register for this event") + " &rarr;</a>");
 
                 if (isAdmin) {
                     out.println("<div class='admin-actions'>");
@@ -553,7 +575,7 @@ out.println("<p style='font-size:12px;color:#69738b;margin-bottom:10px;'>Event I
                     <a href="index.html" class="logo" style="color:white">
                         Campus<span style="color:#aaa3ff">Connect.</span>
                     </a>
-                    <p>Connecting students with campus life.</p>
+                    <p>Connecting students with campus life. Demo site with sample events.</p>
                     <p>© 2026 Campus Connect. All rights reserved.</p>
                 </footer>
                 </body>

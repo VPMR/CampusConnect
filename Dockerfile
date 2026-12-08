@@ -24,4 +24,10 @@ RUN javac -cp "/usr/local/tomcat/lib/servlet-api.jar" \
 COPY lib/mysql-connector-j-26.7.0.jar \
     /usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
 
+# Showcase mode: sample events in memory, no database server needed.
+# To use a real MySQL database, set DEMO_MODE=false and the DB_* variables.
+ADD https://repo1.maven.org/maven2/com/h2database/h2/2.3.232/h2-2.3.232.jar \
+    /usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
+ENV DEMO_MODE=true
+
 EXPOSE 8080
