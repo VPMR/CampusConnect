@@ -4,27 +4,14 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import jakarta.servlet.ServletContextEvent;
-import jakarta.servlet.ServletContextListener;
-import jakarta.servlet.annotation.WebListener;
-
 /**
- * Brings an older database up to date when the app starts.
+ * Brings an older database up to date the first time the app
+ * connects (see DBConnection). If the database is unreachable, the pages that
+ * need it show an error and the next request tries again.
  * It only adds columns and fills in blanks, and every step checks whether
  * it is still needed, so it is safe to run on every start.
  */
-@WebListener
-public class DatabaseUpgrade implements ServletContextListener {
-
-    @Override
-    public void contextInitialized(ServletContextEvent event) {
-        try (Connection con = DBConnection.getConnection()) {
-            run(con);
-        } catch (SQLException e) {
-            // Stop here rather than run with a half-upgraded database.
-            throw new IllegalStateException("Database upgrade failed", e);
-        }
-    }
+public class DatabaseUpgrade {
 
     static void run(Connection con) throws SQLException {
         String reg = "student_registrations";

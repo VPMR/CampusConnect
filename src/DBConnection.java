@@ -22,6 +22,23 @@ public class DBConnection {
             throw new SQLException("MySQL JDBC driver not found.", e);
         }
 
-        return DriverManager.getConnection(url, user, password);
+        Connection con = DriverManager.getConnection(url, user, password);
+        try {
+            upgradeOnce(con);
+            return con;
+        } catch (SQLException | RuntimeException e) {
+            con.close();
+            throw e;
+        }
+    }
+
+    private static boolean upgraded;
+
+    private static synchronized void upgradeOnce(Connection con)
+            throws SQLException {
+        if (!upgraded) {
+            DatabaseUpgrade.run(con);
+            upgraded = true;
+        }
     }
 }

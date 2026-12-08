@@ -32,6 +32,9 @@ jobs:
         run: |
           mysql -h 127.0.0.1 -uroot -ptest-only campus_test -e "DELETE FROM student_registrations; ALTER TABLE student_registrations DROP COLUMN checked_in_at; ALTER TABLE events DROP COLUMN capacity"
           docker build -q -t campus .
+          docker run -d --name nodb -p 8081:8080 -e DB_URL=jdbc:mysql://nowhere.invalid:3306/x -e DB_USER=x -e DB_PASSWORD=x campus
+          for i in $(seq 30); do curl -sf localhost:8081/ >/dev/null && break; sleep 2; done
+          curl -sf localhost:8081/ >/dev/null   # home page must work with no database
           docker run -d --name campus --network host -e DB_URL -e DB_USER -e DB_PASSWORD campus
           for i in $(seq 30); do curl -sf localhost:8080/events >/dev/null && break; sleep 2; done
           curl -sf localhost:8080/events | grep -q Fest || { docker logs campus; exit 1; }
