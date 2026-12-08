@@ -27,3 +27,15 @@ jobs:
       - run: mysql -h 127.0.0.1 -uroot -ptest-only campus_test < sql/schema.sql
       - run: javac -cp "lib/*" -d build src/*.java test/*.java
       - run: java -cp "build:lib/*" RegistrationServiceTest
+      - run: java -cp "build:lib/*" DatabaseUpgradeTest
+      - name: Real Tomcat, starting from the original database
+        run: |
+          mysql -h 127.0.0.1 -uroot -ptest-only campus_test -e "DELETE FROM student_registrations; ALTER TABLE student_registrations DROP COLUMN checked_in_at; ALTER TABLE events DROP COLUMN capacity"
+          docker build -q -t campus .
+          docker run -d --name campus --network host -e DB_URL -e DB_USER -e DB_PASSWORD campus
+          for i in $(seq 30); do curl -sf localhost:8080/events >/dev/null && break; sleep 2; done
+          curl -sf localhost:8080/events | grep -q Fest || { docker logs campus; exit 1; }
+          curl -sfL -d 'studentName=Asha&rollNumber=IT9&studentEmail=a@x.in&eventId=7' localhost:8080/register-student -o ticket.html || { docker logs campus; exit 1; }
+          grep -q 'Seat confirmed' ticket.html
+          grep -q '<svg' ticket.html
+          test "$(curl -s -o /dev/null -w '%{redirect_url}' localhost:8080/check-in)" = http://localhost:8080/admin-login.html
