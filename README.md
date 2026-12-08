@@ -2,6 +2,10 @@
 
 A web-based college event management and student registration system developed as an OOPs and DBMS project.
 
+## Live Website
+
+**[Open Campus Connect](https://campus-connect-g25s.onrender.com)** (the first load can take about a minute)
+
 ## Project Overview
 
 Campus Connect provides a central platform for students to explore college events and register for them. Administrators can manage event information through an admin interface.
