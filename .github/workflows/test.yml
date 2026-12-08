@@ -32,13 +32,23 @@ jobs:
         run: |
           mysql -h 127.0.0.1 -uroot -ptest-only campus_test -e "DELETE FROM student_registrations; ALTER TABLE student_registrations DROP COLUMN checked_in_at; ALTER TABLE events DROP COLUMN capacity"
           docker build -q -t campus .
-          docker run -d --name nodb -p 8081:8080 -e DB_URL=jdbc:mysql://nowhere.invalid:3306/x -e DB_USER=x -e DB_PASSWORD=x campus
+          docker run -d --name nodb -e DEMO_MODE=false -p 8081:8080 -e DB_URL=jdbc:mysql://nowhere.invalid:3306/x -e DB_USER=x -e DB_PASSWORD=x campus
           for i in $(seq 30); do curl -sf localhost:8081/ >/dev/null && break; sleep 2; done
           curl -sf localhost:8081/ >/dev/null   # home page must work with no database
-          docker run -d --name campus --network host -e DB_URL -e DB_USER -e DB_PASSWORD campus
+          docker run -d --name campus --network host -e DEMO_MODE=false -e DB_URL -e DB_USER -e DB_PASSWORD campus
           for i in $(seq 30); do curl -sf localhost:8080/events >/dev/null && break; sleep 2; done
           curl -sf localhost:8080/events | grep -q Fest || { docker logs campus; exit 1; }
           curl -sfL -d 'studentName=Asha&rollNumber=IT9&studentEmail=a@x.in&eventId=7' localhost:8080/register-student -o ticket.html || { docker logs campus; exit 1; }
           grep -q 'Seat confirmed' ticket.html
           grep -q '<svg' ticket.html
           test "$(curl -s -o /dev/null -w '%{redirect_url}' localhost:8080/check-in)" = http://localhost:8080/admin-login.html
+      - name: Demo mode, as deployed
+        run: |
+          docker run -d --name demo -p 8082:8080 campus
+          for i in $(seq 30); do curl -sf localhost:8082/events >/dev/null && break; sleep 2; done
+          curl -sf localhost:8082/events -o events.html || { docker logs demo; exit 1; }
+          test "$(grep -c "class='date-box'" events.html)" = 6
+          grep -q 'Full: join the waitlist' events.html
+          curl -sf localhost:8082/event-options
+          curl -sfL -d 'studentName=Asha&rollNumber=T1&studentEmail=a@example.com&eventId=1' localhost:8082/register-student | grep -q 'Seat confirmed'
+          curl -sfL -d 'studentName=Asha&rollNumber=T1&studentEmail=a@example.com&eventId=2' localhost:8082/register-student | grep -q 'Waitlist: number 4'

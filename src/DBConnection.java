@@ -6,6 +6,10 @@ import java.sql.SQLException;
 public class DBConnection {
 
     public static Connection getConnection() throws SQLException {
+        if ("true".equalsIgnoreCase(System.getenv("DEMO_MODE"))) {
+            return DemoDatabase.getConnection();
+        }
+
         String url = System.getenv("DB_URL");
         String user = System.getenv("DB_USER");
         String password = System.getenv("DB_PASSWORD");
