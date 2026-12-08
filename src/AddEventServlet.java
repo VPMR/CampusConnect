@@ -40,20 +40,23 @@ public class AddEventServlet extends HttpServlet {
         }
 
         Date sqlDate;
+        Integer capacity;
 
         try {
             sqlDate = Date.valueOf(LocalDate.parse(date.trim()));
-        } catch (IllegalArgumentException e) {
+            capacity = parseCapacity(request.getParameter("capacity"));
+        } catch (IllegalArgumentException
+                | java.time.DateTimeException e) {
             response.sendError(
                 HttpServletResponse.SC_BAD_REQUEST,
-                "Invalid event date."
+                "Invalid event date or number of seats."
             );
             return;
         }
 
         String sql = "INSERT INTO events "
-                   + "(event_name, event_date, venue, description) "
-                   + "VALUES (?, ?, ?, ?)";
+                   + "(event_name, event_date, venue, description, capacity) "
+                   + "VALUES (?, ?, ?, ?, ?)";
 
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -62,6 +65,7 @@ public class AddEventServlet extends HttpServlet {
             ps.setDate(2, sqlDate);
             ps.setString(3, venue.trim());
             ps.setString(4, description.trim());
+            ps.setObject(5, capacity, java.sql.Types.INTEGER);
 
             ps.executeUpdate();
 
@@ -77,5 +81,13 @@ public class AddEventServlet extends HttpServlet {
                 "Could not save event. Check the Tomcat server log."
             );
         }
+    }
+
+    /** Blank means unlimited seats. */
+    static Integer parseCapacity(String text) {
+        if (text == null || text.isBlank()) return null;
+        int seats = Integer.parseInt(text.trim());
+        if (seats < 1) throw new IllegalArgumentException("seats");
+        return seats;
     }
 }

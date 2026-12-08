@@ -28,7 +28,7 @@ public class EventOptionsServlet extends HttpServlet {
                 int eventId = Integer.parseInt(idText);
 
                 String sql = "SELECT event_id, event_name, description, "
-                           + "event_date, venue FROM events WHERE event_id = ?";
+                           + "event_date, venue, capacity FROM events WHERE event_id = ?";
 
                 try (Connection con = DBConnection.getConnection();
                      PreparedStatement ps = con.prepareStatement(sql)) {
@@ -42,7 +42,8 @@ public class EventOptionsServlet extends HttpServlet {
                                 + "\"event_name\":\"" + escape(rs.getString("event_name")) + "\","
                                 + "\"description\":\"" + escape(rs.getString("description")) + "\","
                                 + "\"event_date\":\"" + escape(rs.getString("event_date")) + "\","
-                                + "\"venue\":\"" + escape(rs.getString("venue")) + "\""
+                                + "\"venue\":\"" + escape(rs.getString("venue")) + "\","
+                                + "\"capacity\":" + rs.getObject("capacity")
                                 + "}";
 
                             response.getWriter().write(json);
@@ -66,7 +67,10 @@ public class EventOptionsServlet extends HttpServlet {
         }
 
         // No ID: preserve the existing list of event names.
-        String sql = "SELECT event_name FROM events ORDER BY event_name";
+        String sql = "SELECT e.event_id, e.event_name, e.capacity, "
+            + "(SELECT COUNT(*) FROM student_registrations r "
+            + "WHERE r.event_id = e.event_id AND r.status = 'CONFIRMED') AS taken "
+            + "FROM events e ORDER BY e.event_name";
 
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql);
@@ -80,7 +84,12 @@ public class EventOptionsServlet extends HttpServlet {
                     json.append(",");
                 }
 
-                json.append("{\"event_name\":\"")
+                int capacity = rs.getInt("capacity");
+                boolean full = !rs.wasNull() && rs.getInt("taken") >= capacity;
+
+                json.append("{\"event_id\":").append(rs.getInt("event_id"))
+                    .append(",\"full\":").append(full)
+                    .append(",\"event_name\":\"")
                     .append(escape(rs.getString("event_name")))
                     .append("\"}");
 

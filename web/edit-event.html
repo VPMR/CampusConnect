@@ -115,6 +115,9 @@
             <label for="venue">Venue</label>
             <input type="text" id="venue" name="venue" required>
 
+            <label for="capacity">Seats (leave blank for unlimited)</label>
+            <input type="number" id="capacity" name="capacity" min="1">
+
             <button type="submit">Update Event</button>
         </form>
     </div>
@@ -151,11 +154,20 @@
             descriptionInput.value = event.description || "";
             eventDateInput.value = event.event_date || "";
             venueInput.value = event.venue || "";
+            document.getElementById("capacity").value = event.capacity ?? "";
 
         } catch (error) {
             alert(error.message);
         }
     });
+
+    // Opened from an "Edit" link: load that event straight away.
+    const params = new URLSearchParams(location.search);
+    const idFromLink = params.get("event_id") || params.get("id");
+    if (idFromLink) {
+        eventIdInput.value = idFromLink;
+        eventIdInput.dispatchEvent(new Event("change"));
+    }
 
     // Submit the updated event to UpdateEventServlet.
     editForm.action = "update-event";

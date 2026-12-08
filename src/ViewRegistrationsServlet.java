@@ -20,10 +20,12 @@ public class ViewRegistrationsServlet extends HttpServlet {
 
         response.setContentType("text/html;charset=UTF-8");
 
-        String sql = "SELECT registration_id, student_name, roll_number, "
-                   + "email, event_name, registration_date "
-                   + "FROM student_registrations "
-                   + "ORDER BY registration_id DESC";
+        String sql = "SELECT r.registration_id, r.student_name, r.roll_number, "
+                   + "r.email, COALESCE(e.event_name, r.event_name) AS event_name, "
+                   + "r.registration_date, r.status, r.checked_in_at "
+                   + "FROM student_registrations r "
+                   + "LEFT JOIN events e ON e.event_id = r.event_id "
+                   + "ORDER BY r.registration_id DESC";
 
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql);
@@ -90,7 +92,7 @@ public class ViewRegistrationsServlet extends HttpServlet {
                 <table>
                 <thead><tr>
                 <th>ID</th><th>Student Name</th><th>Roll Number</th>
-                <th>Email</th><th>Event</th><th>Registration Date</th>
+                <th>Email</th><th>Event</th><th>Registration Date</th><th>Status</th>
                 </tr></thead><tbody>
                 """);
 
@@ -106,11 +108,13 @@ public class ViewRegistrationsServlet extends HttpServlet {
                 out.println("<td>" + escape(rs.getString("event_name")) + "</td>");
                 out.println("<td>" + escape(String.valueOf(
                     rs.getTimestamp("registration_date"))) + "</td>");
+                out.println("<td>" + (rs.getString("checked_in_at") != null
+                    ? "CHECKED IN" : escape(rs.getString("status"))) + "</td>");
                 out.println("</tr>");
             }
 
             if (count == 0) {
-                out.println("<tr><td colspan='6'>No registrations found.</td></tr>");
+                out.println("<tr><td colspan='7'>No registrations found.</td></tr>");
             }
 
             out.println("</tbody></table></div>");

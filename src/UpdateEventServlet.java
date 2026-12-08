@@ -1,8 +1,6 @@
 
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
 import jakarta.servlet.ServletException;
@@ -19,6 +17,7 @@ public class UpdateEventServlet extends HttpServlet {
                           HttpServletResponse response)
             throws ServletException, IOException {
 
+        request.setCharacterEncoding("UTF-8");
         response.setContentType("text/html;charset=UTF-8");
 
         String idText = request.getParameter("event_id");
@@ -30,22 +29,20 @@ public class UpdateEventServlet extends HttpServlet {
         try {
             int eventId = Integer.parseInt(idText);
 
-            String sql = "UPDATE events SET event_name = ?, "
-                    + "description = ?, event_date = ?, venue = ? "
-                    + "WHERE event_id = ?";
+            if (name == null || name.isBlank() || date == null
+                    || venue == null || venue.isBlank()) {
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                        "Please fill in all event fields.");
+                return;
+            }
 
-            try (Connection con = DBConnection.getConnection();
-                 PreparedStatement ps = con.prepareStatement(sql)) {
+            boolean updated = new RegistrationService().updateEvent(
+                    eventId, name.trim(), description,
+                    java.sql.Date.valueOf(date), venue.trim(),
+                    AddEventServlet.parseCapacity(
+                            request.getParameter("capacity")));
 
-                ps.setString(1, name);
-                ps.setString(2, description);
-                ps.setString(3, date);
-                ps.setString(4, venue);
-                ps.setInt(5, eventId);
-
-                int rowsUpdated = ps.executeUpdate();
-
-                if (rowsUpdated > 0) {
+                if (updated) {
                     response.sendRedirect(
                             request.getContextPath() + "/events");
                 } else {
@@ -58,12 +55,11 @@ public class UpdateEventServlet extends HttpServlet {
                                 + "Try again</a>");
                     }
                 }
-            }
 
-        } catch (NumberFormatException e) {
+        } catch (IllegalArgumentException e) {
             response.sendError(
                     HttpServletResponse.SC_BAD_REQUEST,
-                    "Invalid Event ID.");
+                    "Invalid event ID, date or number of seats.");
         } catch (SQLException e) {
             throw new ServletException(
                     "Unable to update the event.", e);
