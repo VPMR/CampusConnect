@@ -52,7 +52,7 @@ The tests empty the tables, so never point them at the live database.
 
 ## Upgrading an existing database
 
-The app adds any missing columns by itself when it starts (`src/DatabaseUpgrade.java`). For a new database, run `sql/schema.sql` first.
+The app adds any missing columns by itself when it first connects (`src/DatabaseUpgrade.java`). For a new database, run `sql/schema.sql` first.
 
 ## Repository
 
