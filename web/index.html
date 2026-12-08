@@ -672,7 +672,7 @@ footer p {
 
                 <div class="form-group">
                     <label for="eventName">Select Event</label>
-                    <select id="eventName" name="eventName" required>
+                    <select id="eventName" name="eventId" required>
                         <option value="">Loading events...</option>
                     </select>
                 </div>
@@ -728,10 +728,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
             events.forEach(function (event) {
                 const option = document.createElement("option");
-                option.value = event.event_name;
-                option.textContent = event.event_name;
+                option.value = event.event_id;
+                option.textContent = event.event_name
+                    + (event.full ? " (full: waitlist)" : "");
                 eventSelect.appendChild(option);
             });
+
+            // Coming from an event's "Register" button? Pre-select it.
+            const wanted = new URLSearchParams(location.search).get("event");
+            if (events.some(e => String(e.event_id) === wanted)) {
+                eventSelect.value = wanted;
+            }
         })
         .catch(function (error) {
             eventSelect.innerHTML = "";

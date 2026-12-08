@@ -13,6 +13,8 @@ import jakarta.servlet.http.HttpSession;
     "/admin.html",
     "/add-event.html",
     "/edit-event.html",
+    "/manage-events.html",
+    "/check-in",
     "/admin-events",
     "/add-event",
     "/update-event",

@@ -16,6 +16,7 @@ Campus Connect provides a central platform for students to explore college event
 - Student event registration.
 - Admin login.
 - Add and manage events through the admin interface.
+- Seat limits, waitlist and QR ticket check-in.
 - Store event and registration data in a database.
 
 ## Technologies Used
@@ -35,13 +36,23 @@ Main tables:
 - `events` — stores event information.
 - `student_registrations` — stores student registration information.
 
-## Object-Oriented Programming
+## Seats, waitlist and check-in
 
-The Java backend uses classes and servlet-based request handling. Add details about inheritance, encapsulation, abstraction, and polymorphism here only where they are actually implemented in your code.
+- An event can have a seat limit. Extra students join a waitlist.
+- Cancelling (or adding seats) moves the first waiting student up automatically.
+- Each confirmed student gets a QR ticket, which works once.
 
-## CRUD Operations
+**How overselling is prevented:** registering first locks the event's row with `SELECT ... FOR UPDATE` inside a transaction, so two students can't both take the last seat. See `src/RegistrationService.java`.
 
-The application supports event management and student registration. Document the specific Create, Read, Update, and Delete operations implemented in your current version.
+## Tests
+
+`test/RegistrationServiceTest.java` runs against a real test database, including 60 students booking 10 seats at the same moment. GitHub Actions runs it on MySQL for every push.
+
+The tests empty the tables, so never point them at the live database.
+
+## Upgrading an existing database
+
+The app adds any missing columns by itself when it starts (`src/DatabaseUpgrade.java`). For a new database, run `sql/schema.sql` first.
 
 ## Repository
 

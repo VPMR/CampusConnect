@@ -26,8 +26,11 @@ public class EventsServlet extends HttpServlet {
 
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(
-                     "SELECT event_id, event_name, event_date, venue, description "
-                     + "FROM events ORDER BY event_date");
+                     "SELECT e.event_id, e.event_name, e.event_date, e.venue, "
+                     + "e.description, e.capacity, (SELECT COUNT(*) FROM "
+                     + "student_registrations r WHERE r.event_id = e.event_id "
+                     + "AND r.status = 'CONFIRMED') AS taken "
+                     + "FROM events e ORDER BY e.event_date");
              ResultSet rs = ps.executeQuery()) {
 
             var out = response.getWriter();
@@ -488,13 +491,24 @@ out.println("<p style='font-size:12px;color:#69738b;margin-bottom:10px;'>Event I
                         + "<strong>Venue</strong><span>" + venue
                         + "</span></div>");
 
+                int capacity = rs.getInt("capacity");
+                if (!rs.wasNull()) {
+                    int left = Math.max(0, capacity - rs.getInt("taken"));
+                    out.println("<div class='event-meta'><strong>Seats</strong>"
+                            + "<span>" + (left > 0
+                                ? left + " of " + capacity + " left"
+                                : "Full: join the waitlist")
+                            + "</span></div>");
+                }
+
                 if (!description.isBlank()) {
                     out.println("<div class='description'>"
                             + description + "</div>");
                 }
 
                 out.println("<a class='event-action' "
-                        + "href='index.html#student-registration'>"
+                        + "href='index.html?event=" + eventId
+                        + "#student-registration'>"
                         + "Register for this Event &rarr;</a>");
 
                 if (isAdmin) {
