@@ -7,7 +7,8 @@
 - **Date:** 28 December 2026, at commit `613bc4a`.
 - **Where:** a local copy built from this repo's `Dockerfile`, once with the demo data and once with MySQL 8.4. All test registrations were made there.
 - **Screen:** Chromium at 500 × 800 px. "Below the fold" means below 800 px.
-- **Not checked:** the live site, a real phone, or a screen reader.
+- **Live site:** viewed only, with nothing submitted. Its homepage and admin login page are identical to this repo's files, and its events page shows the same layout and controls. The ticket, waitlist and cancellation steps were tested only on the local copy.
+- **Not checked:** a real phone or a screen reader.
 
 **Severity:** 1 = cosmetic, 2 = minor, 3 = major, 4 = blocks a task. Ratings are the reviewer's judgement.
 **Heuristics:** Nielsen's 10 usability heuristics, by number and name.
