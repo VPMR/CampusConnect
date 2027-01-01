@@ -178,12 +178,11 @@ nav {
 .scene {
     position: relative;
     overflow: hidden;
-    padding: 128px var(--gutter);
+    padding: 128px 24px;
     text-align: center;
     /* Shown until the video loads, or if it can't. */
     background:
         radial-gradient(60% 45% at 50% 58%, rgba(var(--ink-rgb), .17), transparent 70%),
-        radial-gradient(40% 50% at 18% 42%, rgba(var(--ink-rgb), .08), transparent 70%),
         var(--bg);
 }
 
@@ -195,47 +194,57 @@ nav {
     object-fit: cover;
 }
 
-/* Fades into the page at the top and bottom. The thin middle layer keeps
-   small text readable over bright frames. */
+/* 200px fades into the page at the top and bottom. */
 .scene::after {
     content: "";
     position: absolute;
     inset: 0;
     background:
         linear-gradient(to bottom, var(--bg), rgba(var(--bg-rgb), 0)) top / 100% 200px no-repeat,
-        linear-gradient(to top, var(--bg), rgba(var(--bg-rgb), 0)) bottom / 100% 200px no-repeat,
-        rgba(var(--bg-rgb), .35);
+        linear-gradient(to top, var(--bg), rgba(var(--bg-rgb), 0)) bottom / 100% 200px no-repeat;
     pointer-events: none;
 }
 
 .scene > div { position: relative; z-index: 1; }
-.scene p { text-wrap: balance; max-width: 576px; margin: 0 auto 32px; color: rgba(var(--ink-rgb), .8); font-weight: 300; }
 
 .scene h1, .scene h2 {
     max-width: 768px;
-    margin: 0 auto 20px;
-    font-size: clamp(48px, 7vw, 72px);
-    line-height: .88;
+    margin: 0 auto 16px;
+    font-size: 48px;
+    line-height: .85;
+    letter-spacing: -.025em;
+}
+
+.scene p {
+    max-width: 576px;
+    margin: 0 auto 32px;
+    /* Full white, as .6 is hard to read over the bright parts of the video. */
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.5;
+}
+
+.scene .actions { gap: 16px 24px; }
+.scene .btn:not(.glass-strong) .icon { width: 16px; height: 16px; }
+
+@media (min-width: 768px) {
+    .scene { padding-left: 64px; padding-right: 64px; }
+    .scene h1, .scene h2 { font-size: 60px; }
+    .scene p { font-size: 16px; }
+}
+@media (min-width: 1024px) {
+    .scene { padding-left: 96px; padding-right: 96px; }
+    .scene h1, .scene h2 { font-size: 72px; }
 }
 
 /* The video runs up behind the navigation. */
-.hero { margin-top: -76px; padding-top: 200px; }
+.hero { margin-top: -76px; padding-top: 220px; }
 .hero-home {
     min-height: 100vh;
     min-height: 100svh;
     display: grid;
     align-items: center;
-}
-.hero-home h1 { max-width: none; font-size: clamp(42px, 8vw, 100px); line-height: .95; }
-
-.hero-note {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 28px;
-    margin-top: 44px;
-    color: rgba(var(--ink-rgb), .8);
-    font-size: 14px;
 }
 
 .footer-bar {
@@ -243,13 +252,14 @@ nav {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    border-top: 1px solid var(--line);
-    padding-top: 28px;
-    font-size: 13px;
+    border-top: 1px solid rgba(var(--ink-rgb), .1);
+    padding-top: 32px;
+    font-size: 12px;
+    font-weight: 300;
     color: var(--soft);
 }
-.scene .footer-bar { margin-top: 128px; }
-.scene .footer-bar p { max-width: none; margin: 0; text-align: left; color: var(--soft); }
+.scene .footer-bar { margin-top: 128px; color: rgba(var(--ink-rgb), .85); }
+.scene .footer-bar p { max-width: none; margin: 0; font-size: 12px; color: inherit; }
 .footer-links { display: flex; gap: 8px; }
 .footer-links a { padding: 8px; text-decoration: none; transition: color .2s; }
 .footer-links a:hover { color: var(--ink); }
@@ -403,14 +413,11 @@ td .btn { margin-right: 8px; }
     nav .links { width: 100%; justify-content: center; gap: 0; }
     .links a:not(.btn) { padding: 8px 9px; }
     .links .btn.small { padding: 8px 12px; margin-left: 2px; }
-    .actions { gap: 12px; }
-    .actions .btn { padding: 12px 18px; }
+    .scene .actions { gap: 12px; }
+    .scene .actions .btn { padding: 12px 18px; }
     nav.simple { flex-wrap: nowrap; justify-content: space-between; padding-left: 22px; }
     nav.simple .links { width: auto; }
-    .scene { padding-top: 104px; padding-bottom: 32px; }
-    .hero { margin-top: -110px; padding-top: 200px; padding-bottom: 104px; }
-    .scene .footer-bar { margin-top: 104px; }
-    .scene .footer-bar p { text-align: center; }
+    .hero { margin-top: -110px; padding-top: 220px; }
     .footer-bar { flex-direction: column; text-align: center; }
     .section { padding-top: 64px; padding-bottom: 64px; }
     .card { padding: 26px 24px; }
