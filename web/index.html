@@ -6,615 +6,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Campus Connect | Discover Campus Life</title>
 
-<style>
-:root {
-    --navy: #0b1228;
-    --navy-light: #131f3e;
-    --purple: #6257f5;
-    --purple-dark: #4d43dc;
-    --lavender: #f1f0ff;
-    --text: #17213b;
-    --muted: #69738b;
-    --white: #ffffff;
-    --border: #e5e8f2;
-    --shadow: 0 18px 50px rgba(23, 33, 59, .07);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
-}
-
-body {
-    font-family: Inter, "Segoe UI", Arial, sans-serif;
-    background: #fafbff;
-    color: var(--text);
-    line-height: 1.7;
-}
-
-a {
-    text-decoration: none;
-}
-
-button, input, select {
-    font: inherit;
-}
-
-nav {
-    min-height: 76px;
-    padding: 14px 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-    background: rgba(255,255,255,.96);
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    backdrop-filter: blur(14px);
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: 800;
-    letter-spacing: -.8px;
-    color: var(--navy);
-}
-
-.logo span {
-    color: var(--purple);
-}
-
-.links {
-    display: flex;
-    align-items: center;
-    gap: 27px;
-    flex-wrap: wrap;
-}
-
-.links a {
-    font-size: 14px;
-    font-weight: 600;
-    color: #505a73;
-    transition: color .2s;
-}
-
-.links a:hover {
-    color: var(--purple);
-}
-
-.links .nav-cta {
-    color: white;
-    padding: 10px 19px;
-    border-radius: 10px;
-    background: var(--purple);
-    box-shadow: 0 5px 15px #6257f533;
-}
-
-.hero {
-    position: relative;
-    overflow: hidden;
-    padding: 95px 7% 105px;
-    color: white;
-    background:
-        radial-gradient(ellipse at 85% 20%, #5145b955, transparent 36%),
-        radial-gradient(ellipse at 60% 100%, #263e6b66, transparent 45%),
-        linear-gradient(125deg, #091126, #101d3d 70%, #171b46);
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    width: 390px;
-    height: 390px;
-    border: 1px solid #ffffff14;
-    border-radius: 50%;
-    right: -100px;
-    top: -160px;
-    box-shadow: 0 0 0 45px #ffffff06, 0 0 0 90px #ffffff04;
-}
-
-.hero-content {
-    max-width: 760px;
-    position: relative;
-    z-index: 1;
-}
-
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 7px 13px;
-    border: 1px solid #ffffff2b;
-    border-radius: 30px;
-    background: #ffffff0c;
-    color: #d6d4ff;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 25px;
-}
-
-.eyebrow span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #a59cff;
-}
-
-.hero h1 {
-    font-size: clamp(42px, 6vw, 72px);
-    line-height: 1.1;
-    letter-spacing: -2.5px;
-    max-width: 800px;
-    margin-bottom: 24px;
-}
-
-.hero h1 span {
-    color: #a9a2ff;
-}
-
-.hero p {
-    max-width: 590px;
-    color: #c3cce0;
-    font-size: 17px;
-    margin-bottom: 32px;
-}
-
-.actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.btn {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 9px;
-    padding: 13px 21px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform .2s, background .2s, box-shadow .2s;
-}
-
-.btn:hover {
-    transform: translateY(-2px);
-}
-
-.btn-primary {
-    background: var(--purple);
-    color: white;
-    box-shadow: 0 8px 24px #6257f540;
-}
-
-.btn-primary:hover {
-    background: var(--purple-dark);
-}
-
-.hero .btn-primary {
-    background: #8178ff;
-    color: white;
-}
-
-.btn-outline {
-    color: white;
-    border-color: #ffffff45;
-    background: #ffffff09;
-}
-
-.btn-outline:hover {
-    background: #ffffff15;
-}
-
-.hero-note {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-top: 35px;
-    color: #c5cee0;
-    font-size: 13px;
-}
-
-.hero-note span::before {
-    content: "✓";
-    color: #aaa3ff;
-    font-weight: 800;
-    margin-right: 7px;
-}
-
-.ticket {
-    position: absolute;
-    z-index: 1;
-    right: 9%;
-    top: 50%;
-    width: 290px;
-    border-radius: 22px;
-    background: white;
-    color: var(--text);
-    text-align: center;
-    transform: translateY(-50%) rotate(4deg);
-    box-shadow: 0 30px 70px #02061799;
-}
-
-.ticket-top { padding: 26px 24px 20px; border-bottom: 2px dashed #d9dcec; }
-
-.ticket-tag {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 8px;
-    background: #dcfce7;
-    color: #166534;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 12px;
-}
-
-.ticket h3 { font-size: 19px; line-height: 1.3; margin-bottom: 6px; }
-.hero .ticket p { color: var(--muted); font-size: 13px; margin: 0; }
-.ticket-qr { padding: 12px 0 0; }
-.ticket-qr svg { width: 190px; height: 190px; display: block; margin: auto; }
-.hero .ticket .ticket-foot { padding-bottom: 22px; }
-
-@media (max-width: 1150px) {
-    .ticket { display: none; }
-}
-
-.section {
-    padding: 82px 7%;
-}
-
-.section-heading {
-    text-align: center;
-    max-width: 650px;
-    margin: 0 auto 42px;
-}
-
-.kicker {
-    color: var(--purple);
-    text-transform: uppercase;
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    font-weight: 800;
-    margin-bottom: 8px;
-}
-
-.section-heading h2 {
-    font-size: clamp(28px, 4vw, 39px);
-    letter-spacing: -1px;
-    line-height: 1.25;
-    margin-bottom: 12px;
-}
-
-.section-heading p {
-    color: var(--muted);
-    font-size: 15px;
-}
-
-.features {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-}
-
-.feature-card {
-    padding: 30px;
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 17px;
-    box-shadow: 0 8px 28px #18274a07;
-    transition: transform .25s, box-shadow .25s, border-color .25s;
-}
-
-.feature-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow);
-    border-color: #d2ceff;
-}
-
-.icon-box {
-    width: 54px;
-    height: 54px;
-    display: grid;
-    place-items: center;
-    border-radius: 15px;
-    background: var(--lavender);
-    color: var(--purple);
-    font-size: 25px;
-    margin-bottom: 22px;
-}
-
-.feature-card h3 {
-    font-size: 19px;
-    margin-bottom: 9px;
-}
-
-.feature-card p {
-    color: var(--muted);
-    font-size: 14px;
-    min-height: 72px;
-    margin-bottom: 22px;
-}
-
-.text-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--purple);
-    font-size: 14px;
-    font-weight: 800;
-}
-
-.text-link:hover {
-    color: var(--purple-dark);
-}
-
-.registration-section {
-    background: linear-gradient(180deg, #f1f0ff, #fafbff);
-}
-
-.registration-layout {
-    max-width: 1000px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: .8fr 1.2fr;
-    border: 1px solid #e5e2ff;
-    border-radius: 22px;
-    overflow: hidden;
-    background: white;
-    box-shadow: var(--shadow);
-}
-
-.registration-info {
-    padding: 42px 34px;
-    color: white;
-    background:
-        radial-gradient(circle at 100% 0%, #8178ff55, transparent 40%),
-        linear-gradient(150deg, #111c3c, #25225a);
-}
-
-.registration-info .icon-box {
-    background: #ffffff17;
-    color: #d1ccff;
-}
-
-.registration-info h2 {
-    font-size: 29px;
-    line-height: 1.3;
-    margin-bottom: 15px;
-}
-
-.registration-info p {
-    color: #c6cce0;
-    font-size: 14px;
-    margin-bottom: 25px;
-}
-
-.benefit {
-    color: #e5e7f5;
-    font-size: 13px;
-    margin: 12px 0;
-}
-
-.benefit span {
-    color: #b6adff;
-    margin-right: 9px;
-}
-
-.registration-card {
-    padding: 40px;
-}
-
-.registration-card h2 {
-    font-size: 25px;
-    margin-bottom: 5px;
-}
-
-.registration-card > p {
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 25px;
-}
-
-.form-group {
-    margin-bottom: 19px;
-}
-
-label {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 7px;
-}
-
-input, select {
-    width: 100%;
-    padding: 13px 14px;
-    border: 1px solid #dfe3ef;
-    border-radius: 9px;
-    color: var(--text);
-    background: #fff;
-    outline: none;
-    transition: border-color .2s, box-shadow .2s;
-}
-
-input::placeholder {
-    color: #9aa2b6;
-}
-
-input:focus, select:focus {
-    border-color: var(--purple);
-    box-shadow: 0 0 0 3px #6257f51a;
-}
-
-.submit-btn {
-    width: 100%;
-    margin-top: 5px;
-}
-
-.note {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 13px;
-    text-align: center;
-}
-
-footer {
-    padding: 35px 7%;
-    background: var(--navy);
-    color: white;
-    text-align: center;
-}
-
-footer .logo {
-    color: white;
-}
-
-footer p {
-    color: #aeb8ce;
-    font-size: 13px;
-    margin-top: 7px;
-}
-
-.footer-links {
-    display: flex;
-    justify-content: center;
-    gap: 22px;
-    flex-wrap: wrap;
-    margin-top: 17px;
-}
-
-.footer-links a {
-    color: #c7cde0;
-    font-size: 13px;
-}
-
-.footer-links a:hover {
-    color: white;
-}
-
-@media (max-width: 850px) {
-    nav {
-        justify-content: center;
-    }
-
-    .links {
-        justify-content: center;
-        gap: 17px;
-    }
-
-    .hero {
-        padding-top: 75px;
-        padding-bottom: 80px;
-    }
-
-    .features {
-        grid-template-columns: 1fr;
-    }
-
-    .feature-card p {
-        min-height: 0;
-    }
-
-    .registration-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .registration-info {
-        padding: 32px;
-    }
-}
-
-@media (max-width: 480px) {
-    nav {
-        padding: 14px 5%;
-    }
-
-    .logo {
-        font-size: 21px;
-    }
-
-    .links {
-        gap: 12px 16px;
-    }
-
-    .links a {
-        font-size: 12px;
-    }
-
-    .links .nav-cta {
-        padding: 7px 12px;
-    }
-
-    .hero {
-        padding: 60px 6%;
-    }
-
-    .hero h1 {
-        letter-spacing: -1.5px;
-    }
-
-    .hero p {
-        font-size: 15px;
-    }
-
-    .section {
-        padding: 58px 6%;
-    }
-
-    .feature-card, .registration-card {
-        padding: 24px;
-    }
-
-    .registration-info {
-        padding: 27px 24px;
-    }
-
-    .btn {
-        padding: 12px 16px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
-    }
-}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<nav>
-    <a href="index.html" class="logo">Campus<span>Connect.</span></a>
-
+<nav class="glass-strong">
+    <a href="index.html" class="logo">CampusConnect.</a>
     <div class="links">
         <a href="index.html">Home</a>
         <a href="events">Events</a>
         <a href="#features">About</a>
         <a href="#student-registration">Register</a>
-        <a href="admin.html" class="nav-cta">Admin Panel ↗</a>
+        <a href="admin.html" class="btn small glass-strong">Admin Panel</a>
     </div>
 </nav>
 
-<section class="hero">
-    <div class="hero-content">
-        <div class="eyebrow"><span></span> YOUR CAMPUS, CONNECTED</div>
-
-        <h1>Your Campus.<br>Your Community.<br><span>Your Next Big Thing.</span></h1>
+<section class="scene hero hero-home">
+    <video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261218_054310_26f090bf-bf97-45b6-bcc1-47d82c746564.mp4" autoplay loop muted playsinline aria-hidden="true" tabindex="-1"></video>
+    <div>
+        <h1>Your Campus.<br>Your Community.<br>Your Next Big Thing.</h1>
 
         <p>
             Discover exciting campus events, meet like-minded students,
@@ -623,75 +37,66 @@ footer p {
         </p>
 
         <div class="actions">
-            <a class="btn btn-primary" href="events">Explore Events &nbsp; →</a>
-            <a class="btn btn-outline" href="#student-registration">Join an Event</a>
+            <a class="btn glass-strong" href="events">Explore Events <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></a>
+            <a class="btn" href="#student-registration">Join an Event <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></a>
         </div>
-
-        <div class="hero-note">
-            <span>Discover events</span>
-            <span>Register with ease</span>
-            <span>Be part of campus life</span>
-        </div>
-    </div>
-
-    <div class="ticket" aria-hidden="true">
-        <div class="ticket-top">
-            <span class="ticket-tag">Seat confirmed</span>
-            <h3>HackSphere: 24-Hour Hackathon</h3>
-            <p>Innovation Lab, Block C</p>
-        </div>
-        <div class="ticket-qr"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 49 49' width='260' height='260' shape-rendering='crispEdges' ><rect width='49' height='49' fill='#fff'/><path d='M4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM13,4h1v1h-1zM14,4h1v1h-1zM16,4h1v1h-1zM17,4h1v1h-1zM19,4h1v1h-1zM21,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM29,4h1v1h-1zM32,4h1v1h-1zM34,4h1v1h-1zM38,4h1v1h-1zM39,4h1v1h-1zM40,4h1v1h-1zM41,4h1v1h-1zM42,4h1v1h-1zM43,4h1v1h-1zM44,4h1v1h-1zM4,5h1v1h-1zM10,5h1v1h-1zM12,5h1v1h-1zM13,5h1v1h-1zM15,5h1v1h-1zM16,5h1v1h-1zM19,5h1v1h-1zM22,5h1v1h-1zM23,5h1v1h-1zM24,5h1v1h-1zM25,5h1v1h-1zM30,5h1v1h-1zM31,5h1v1h-1zM32,5h1v1h-1zM33,5h1v1h-1zM38,5h1v1h-1zM44,5h1v1h-1zM4,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM20,6h1v1h-1zM21,6h1v1h-1zM22,6h1v1h-1zM24,6h1v1h-1zM27,6h1v1h-1zM29,6h1v1h-1zM30,6h1v1h-1zM32,6h1v1h-1zM35,6h1v1h-1zM38,6h1v1h-1zM40,6h1v1h-1zM41,6h1v1h-1zM42,6h1v1h-1zM44,6h1v1h-1zM4,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM13,7h1v1h-1zM15,7h1v1h-1zM19,7h1v1h-1zM21,7h1v1h-1zM22,7h1v1h-1zM23,7h1v1h-1zM25,7h1v1h-1zM28,7h1v1h-1zM29,7h1v1h-1zM30,7h1v1h-1zM31,7h1v1h-1zM33,7h1v1h-1zM36,7h1v1h-1zM38,7h1v1h-1zM40,7h1v1h-1zM41,7h1v1h-1zM42,7h1v1h-1zM44,7h1v1h-1zM4,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM15,8h1v1h-1zM17,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM25,8h1v1h-1zM27,8h1v1h-1zM30,8h1v1h-1zM31,8h1v1h-1zM32,8h1v1h-1zM35,8h1v1h-1zM38,8h1v1h-1zM40,8h1v1h-1zM41,8h1v1h-1zM42,8h1v1h-1zM44,8h1v1h-1zM4,9h1v1h-1zM10,9h1v1h-1zM15,9h1v1h-1zM20,9h1v1h-1zM22,9h1v1h-1zM26,9h1v1h-1zM27,9h1v1h-1zM31,9h1v1h-1zM32,9h1v1h-1zM35,9h1v1h-1zM36,9h1v1h-1zM38,9h1v1h-1zM44,9h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM12,10h1v1h-1zM14,10h1v1h-1zM16,10h1v1h-1zM18,10h1v1h-1zM20,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM26,10h1v1h-1zM28,10h1v1h-1zM30,10h1v1h-1zM32,10h1v1h-1zM34,10h1v1h-1zM36,10h1v1h-1zM38,10h1v1h-1zM39,10h1v1h-1zM40,10h1v1h-1zM41,10h1v1h-1zM42,10h1v1h-1zM43,10h1v1h-1zM44,10h1v1h-1zM14,11h1v1h-1zM16,11h1v1h-1zM18,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM24,11h1v1h-1zM25,11h1v1h-1zM28,11h1v1h-1zM29,11h1v1h-1zM30,11h1v1h-1zM31,11h1v1h-1zM32,11h1v1h-1zM33,11h1v1h-1zM34,11h1v1h-1zM35,11h1v1h-1zM36,11h1v1h-1zM4,12h1v1h-1zM6,12h1v1h-1zM8,12h1v1h-1zM10,12h1v1h-1zM14,12h1v1h-1zM15,12h1v1h-1zM18,12h1v1h-1zM19,12h1v1h-1zM21,12h1v1h-1zM22,12h1v1h-1zM23,12h1v1h-1zM24,12h1v1h-1zM25,12h1v1h-1zM27,12h1v1h-1zM28,12h1v1h-1zM29,12h1v1h-1zM30,12h1v1h-1zM31,12h1v1h-1zM33,12h1v1h-1zM36,12h1v1h-1zM40,12h1v1h-1zM43,12h1v1h-1zM4,13h1v1h-1zM6,13h1v1h-1zM7,13h1v1h-1zM8,13h1v1h-1zM9,13h1v1h-1zM12,13h1v1h-1zM16,13h1v1h-1zM18,13h1v1h-1zM21,13h1v1h-1zM22,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM28,13h1v1h-1zM32,13h1v1h-1zM33,13h1v1h-1zM36,13h1v1h-1zM37,13h1v1h-1zM40,13h1v1h-1zM41,13h1v1h-1zM42,13h1v1h-1zM5,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM11,14h1v1h-1zM12,14h1v1h-1zM13,14h1v1h-1zM14,14h1v1h-1zM16,14h1v1h-1zM18,14h1v1h-1zM19,14h1v1h-1zM22,14h1v1h-1zM28,14h1v1h-1zM29,14h1v1h-1zM33,14h1v1h-1zM34,14h1v1h-1zM38,14h1v1h-1zM42,14h1v1h-1zM44,14h1v1h-1zM4,15h1v1h-1zM5,15h1v1h-1zM8,15h1v1h-1zM9,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM13,15h1v1h-1zM17,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM23,15h1v1h-1zM24,15h1v1h-1zM25,15h1v1h-1zM28,15h1v1h-1zM29,15h1v1h-1zM30,15h1v1h-1zM31,15h1v1h-1zM32,15h1v1h-1zM33,15h1v1h-1zM36,15h1v1h-1zM40,15h1v1h-1zM4,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM10,16h1v1h-1zM11,16h1v1h-1zM12,16h1v1h-1zM16,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM22,16h1v1h-1zM23,16h1v1h-1zM25,16h1v1h-1zM27,16h1v1h-1zM28,16h1v1h-1zM29,16h1v1h-1zM33,16h1v1h-1zM34,16h1v1h-1zM35,16h1v1h-1zM36,16h1v1h-1zM38,16h1v1h-1zM41,16h1v1h-1zM44,16h1v1h-1zM5,17h1v1h-1zM6,17h1v1h-1zM11,17h1v1h-1zM12,17h1v1h-1zM13,17h1v1h-1zM16,17h1v1h-1zM19,17h1v1h-1zM20,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM25,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM28,17h1v1h-1zM31,17h1v1h-1zM33,17h1v1h-1zM35,17h1v1h-1zM36,17h1v1h-1zM42,17h1v1h-1zM43,17h1v1h-1zM4,18h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM9,18h1v1h-1zM10,18h1v1h-1zM13,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM18,18h1v1h-1zM19,18h1v1h-1zM20,18h1v1h-1zM21,18h1v1h-1zM26,18h1v1h-1zM27,18h1v1h-1zM28,18h1v1h-1zM29,18h1v1h-1zM34,18h1v1h-1zM35,18h1v1h-1zM36,18h1v1h-1zM38,18h1v1h-1zM43,18h1v1h-1zM5,19h1v1h-1zM6,19h1v1h-1zM8,19h1v1h-1zM11,19h1v1h-1zM12,19h1v1h-1zM13,19h1v1h-1zM16,19h1v1h-1zM20,19h1v1h-1zM23,19h1v1h-1zM25,19h1v1h-1zM26,19h1v1h-1zM28,19h1v1h-1zM31,19h1v1h-1zM33,19h1v1h-1zM34,19h1v1h-1zM36,19h1v1h-1zM38,19h1v1h-1zM39,19h1v1h-1zM43,19h1v1h-1zM44,19h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM10,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM16,20h1v1h-1zM18,20h1v1h-1zM24,20h1v1h-1zM26,20h1v1h-1zM27,20h1v1h-1zM32,20h1v1h-1zM34,20h1v1h-1zM35,20h1v1h-1zM38,20h1v1h-1zM39,20h1v1h-1zM43,20h1v1h-1zM4,21h1v1h-1zM11,21h1v1h-1zM12,21h1v1h-1zM13,21h1v1h-1zM15,21h1v1h-1zM17,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM23,21h1v1h-1zM24,21h1v1h-1zM26,21h1v1h-1zM27,21h1v1h-1zM29,21h1v1h-1zM31,21h1v1h-1zM32,21h1v1h-1zM34,21h1v1h-1zM35,21h1v1h-1zM38,21h1v1h-1zM41,21h1v1h-1zM43,21h1v1h-1zM44,21h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM9,22h1v1h-1zM10,22h1v1h-1zM13,22h1v1h-1zM18,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM30,22h1v1h-1zM31,22h1v1h-1zM32,22h1v1h-1zM33,22h1v1h-1zM37,22h1v1h-1zM38,22h1v1h-1zM40,22h1v1h-1zM41,22h1v1h-1zM42,22h1v1h-1zM44,22h1v1h-1zM4,23h1v1h-1zM9,23h1v1h-1zM11,23h1v1h-1zM13,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM24,23h1v1h-1zM27,23h1v1h-1zM29,23h1v1h-1zM30,23h1v1h-1zM32,23h1v1h-1zM35,23h1v1h-1zM39,23h1v1h-1zM41,23h1v1h-1zM44,23h1v1h-1zM5,24h1v1h-1zM7,24h1v1h-1zM9,24h1v1h-1zM10,24h1v1h-1zM13,24h1v1h-1zM15,24h1v1h-1zM20,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM28,24h1v1h-1zM30,24h1v1h-1zM31,24h1v1h-1zM32,24h1v1h-1zM36,24h1v1h-1zM37,24h1v1h-1zM38,24h1v1h-1zM40,24h1v1h-1zM41,24h1v1h-1zM42,24h1v1h-1zM44,24h1v1h-1zM4,25h1v1h-1zM8,25h1v1h-1zM9,25h1v1h-1zM14,25h1v1h-1zM15,25h1v1h-1zM17,25h1v1h-1zM18,25h1v1h-1zM20,25h1v1h-1zM21,25h1v1h-1zM22,25h1v1h-1zM23,25h1v1h-1zM25,25h1v1h-1zM28,25h1v1h-1zM30,25h1v1h-1zM32,25h1v1h-1zM33,25h1v1h-1zM36,25h1v1h-1zM37,25h1v1h-1zM38,25h1v1h-1zM40,25h1v1h-1zM42,25h1v1h-1zM43,25h1v1h-1zM44,25h1v1h-1zM5,26h1v1h-1zM8,26h1v1h-1zM10,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM16,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM21,26h1v1h-1zM22,26h1v1h-1zM34,26h1v1h-1zM36,26h1v1h-1zM38,26h1v1h-1zM43,26h1v1h-1zM44,26h1v1h-1zM4,27h1v1h-1zM5,27h1v1h-1zM6,27h1v1h-1zM12,27h1v1h-1zM13,27h1v1h-1zM14,27h1v1h-1zM17,27h1v1h-1zM21,27h1v1h-1zM23,27h1v1h-1zM25,27h1v1h-1zM26,27h1v1h-1zM27,27h1v1h-1zM28,27h1v1h-1zM29,27h1v1h-1zM30,27h1v1h-1zM32,27h1v1h-1zM33,27h1v1h-1zM34,27h1v1h-1zM35,27h1v1h-1zM36,27h1v1h-1zM40,27h1v1h-1zM42,27h1v1h-1zM44,27h1v1h-1zM5,28h1v1h-1zM9,28h1v1h-1zM10,28h1v1h-1zM11,28h1v1h-1zM12,28h1v1h-1zM14,28h1v1h-1zM16,28h1v1h-1zM17,28h1v1h-1zM20,28h1v1h-1zM21,28h1v1h-1zM22,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM28,28h1v1h-1zM29,28h1v1h-1zM31,28h1v1h-1zM33,28h1v1h-1zM36,28h1v1h-1zM38,28h1v1h-1zM39,28h1v1h-1zM40,28h1v1h-1zM42,28h1v1h-1zM43,28h1v1h-1zM6,29h1v1h-1zM7,29h1v1h-1zM8,29h1v1h-1zM9,29h1v1h-1zM15,29h1v1h-1zM18,29h1v1h-1zM22,29h1v1h-1zM25,29h1v1h-1zM28,29h1v1h-1zM29,29h1v1h-1zM32,29h1v1h-1zM39,29h1v1h-1zM43,29h1v1h-1zM5,30h1v1h-1zM7,30h1v1h-1zM10,30h1v1h-1zM11,30h1v1h-1zM16,30h1v1h-1zM21,30h1v1h-1zM24,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM32,30h1v1h-1zM33,30h1v1h-1zM37,30h1v1h-1zM39,30h1v1h-1zM40,30h1v1h-1zM42,30h1v1h-1zM43,30h1v1h-1zM4,31h1v1h-1zM5,31h1v1h-1zM6,31h1v1h-1zM11,31h1v1h-1zM12,31h1v1h-1zM15,31h1v1h-1zM18,31h1v1h-1zM20,31h1v1h-1zM23,31h1v1h-1zM24,31h1v1h-1zM25,31h1v1h-1zM26,31h1v1h-1zM28,31h1v1h-1zM29,31h1v1h-1zM30,31h1v1h-1zM31,31h1v1h-1zM33,31h1v1h-1zM36,31h1v1h-1zM37,31h1v1h-1zM38,31h1v1h-1zM39,31h1v1h-1zM43,31h1v1h-1zM44,31h1v1h-1zM6,32h1v1h-1zM8,32h1v1h-1zM9,32h1v1h-1zM10,32h1v1h-1zM15,32h1v1h-1zM16,32h1v1h-1zM17,32h1v1h-1zM18,32h1v1h-1zM24,32h1v1h-1zM26,32h1v1h-1zM27,32h1v1h-1zM29,32h1v1h-1zM32,32h1v1h-1zM33,32h1v1h-1zM35,32h1v1h-1zM37,32h1v1h-1zM39,32h1v1h-1zM41,32h1v1h-1zM43,32h1v1h-1zM7,33h1v1h-1zM8,33h1v1h-1zM9,33h1v1h-1zM11,33h1v1h-1zM12,33h1v1h-1zM15,33h1v1h-1zM18,33h1v1h-1zM20,33h1v1h-1zM21,33h1v1h-1zM23,33h1v1h-1zM24,33h1v1h-1zM27,33h1v1h-1zM29,33h1v1h-1zM30,33h1v1h-1zM31,33h1v1h-1zM32,33h1v1h-1zM35,33h1v1h-1zM37,33h1v1h-1zM42,33h1v1h-1zM4,34h1v1h-1zM8,34h1v1h-1zM9,34h1v1h-1zM10,34h1v1h-1zM12,34h1v1h-1zM15,34h1v1h-1zM16,34h1v1h-1zM19,34h1v1h-1zM22,34h1v1h-1zM23,34h1v1h-1zM24,34h1v1h-1zM25,34h1v1h-1zM30,34h1v1h-1zM31,34h1v1h-1zM32,34h1v1h-1zM33,34h1v1h-1zM41,34h1v1h-1zM44,34h1v1h-1zM5,35h1v1h-1zM15,35h1v1h-1zM17,35h1v1h-1zM18,35h1v1h-1zM21,35h1v1h-1zM22,35h1v1h-1zM24,35h1v1h-1zM27,35h1v1h-1zM29,35h1v1h-1zM30,35h1v1h-1zM32,35h1v1h-1zM35,35h1v1h-1zM37,35h1v1h-1zM38,35h1v1h-1zM40,35h1v1h-1zM4,36h1v1h-1zM7,36h1v1h-1zM9,36h1v1h-1zM10,36h1v1h-1zM16,36h1v1h-1zM17,36h1v1h-1zM20,36h1v1h-1zM22,36h1v1h-1zM23,36h1v1h-1zM28,36h1v1h-1zM30,36h1v1h-1zM31,36h1v1h-1zM36,36h1v1h-1zM37,36h1v1h-1zM38,36h1v1h-1zM39,36h1v1h-1zM40,36h1v1h-1zM44,36h1v1h-1zM12,37h1v1h-1zM14,37h1v1h-1zM15,37h1v1h-1zM16,37h1v1h-1zM17,37h1v1h-1zM18,37h1v1h-1zM19,37h1v1h-1zM22,37h1v1h-1zM23,37h1v1h-1zM25,37h1v1h-1zM27,37h1v1h-1zM28,37h1v1h-1zM30,37h1v1h-1zM31,37h1v1h-1zM33,37h1v1h-1zM35,37h1v1h-1zM36,37h1v1h-1zM40,37h1v1h-1zM42,37h1v1h-1zM44,37h1v1h-1zM4,38h1v1h-1zM5,38h1v1h-1zM6,38h1v1h-1zM7,38h1v1h-1zM8,38h1v1h-1zM9,38h1v1h-1zM10,38h1v1h-1zM17,38h1v1h-1zM20,38h1v1h-1zM21,38h1v1h-1zM26,38h1v1h-1zM27,38h1v1h-1zM28,38h1v1h-1zM29,38h1v1h-1zM34,38h1v1h-1zM36,38h1v1h-1zM38,38h1v1h-1zM40,38h1v1h-1zM43,38h1v1h-1zM44,38h1v1h-1zM4,39h1v1h-1zM10,39h1v1h-1zM13,39h1v1h-1zM16,39h1v1h-1zM17,39h1v1h-1zM18,39h1v1h-1zM23,39h1v1h-1zM25,39h1v1h-1zM26,39h1v1h-1zM28,39h1v1h-1zM31,39h1v1h-1zM33,39h1v1h-1zM34,39h1v1h-1zM36,39h1v1h-1zM40,39h1v1h-1zM42,39h1v1h-1zM4,40h1v1h-1zM6,40h1v1h-1zM7,40h1v1h-1zM8,40h1v1h-1zM10,40h1v1h-1zM12,40h1v1h-1zM13,40h1v1h-1zM14,40h1v1h-1zM17,40h1v1h-1zM18,40h1v1h-1zM19,40h1v1h-1zM20,40h1v1h-1zM24,40h1v1h-1zM26,40h1v1h-1zM27,40h1v1h-1zM28,40h1v1h-1zM32,40h1v1h-1zM34,40h1v1h-1zM35,40h1v1h-1zM36,40h1v1h-1zM37,40h1v1h-1zM38,40h1v1h-1zM39,40h1v1h-1zM40,40h1v1h-1zM42,40h1v1h-1zM43,40h1v1h-1zM44,40h1v1h-1zM4,41h1v1h-1zM6,41h1v1h-1zM7,41h1v1h-1zM8,41h1v1h-1zM10,41h1v1h-1zM15,41h1v1h-1zM16,41h1v1h-1zM18,41h1v1h-1zM23,41h1v1h-1zM24,41h1v1h-1zM25,41h1v1h-1zM26,41h1v1h-1zM28,41h1v1h-1zM29,41h1v1h-1zM32,41h1v1h-1zM34,41h1v1h-1zM35,41h1v1h-1zM36,41h1v1h-1zM37,41h1v1h-1zM40,41h1v1h-1zM41,41h1v1h-1zM43,41h1v1h-1zM44,41h1v1h-1zM4,42h1v1h-1zM6,42h1v1h-1zM7,42h1v1h-1zM8,42h1v1h-1zM10,42h1v1h-1zM12,42h1v1h-1zM13,42h1v1h-1zM15,42h1v1h-1zM16,42h1v1h-1zM18,42h1v1h-1zM19,42h1v1h-1zM20,42h1v1h-1zM23,42h1v1h-1zM24,42h1v1h-1zM25,42h1v1h-1zM26,42h1v1h-1zM28,42h1v1h-1zM29,42h1v1h-1zM30,42h1v1h-1zM35,42h1v1h-1zM39,42h1v1h-1zM40,42h1v1h-1zM41,42h1v1h-1zM42,42h1v1h-1zM44,42h1v1h-1zM4,43h1v1h-1zM10,43h1v1h-1zM13,43h1v1h-1zM16,43h1v1h-1zM17,43h1v1h-1zM20,43h1v1h-1zM21,43h1v1h-1zM24,43h1v1h-1zM25,43h1v1h-1zM26,43h1v1h-1zM28,43h1v1h-1zM29,43h1v1h-1zM30,43h1v1h-1zM33,43h1v1h-1zM34,43h1v1h-1zM35,43h1v1h-1zM36,43h1v1h-1zM38,43h1v1h-1zM39,43h1v1h-1zM41,43h1v1h-1zM43,43h1v1h-1zM4,44h1v1h-1zM5,44h1v1h-1zM6,44h1v1h-1zM7,44h1v1h-1zM8,44h1v1h-1zM9,44h1v1h-1zM10,44h1v1h-1zM12,44h1v1h-1zM13,44h1v1h-1zM14,44h1v1h-1zM15,44h1v1h-1zM17,44h1v1h-1zM20,44h1v1h-1zM21,44h1v1h-1zM22,44h1v1h-1zM23,44h1v1h-1zM25,44h1v1h-1zM28,44h1v1h-1zM29,44h1v1h-1zM33,44h1v1h-1zM35,44h1v1h-1zM36,44h1v1h-1zM39,44h1v1h-1zM40,44h1v1h-1zM41,44h1v1h-1zM42,44h1v1h-1zM43,44h1v1h-1zM44,44h1v1h-1z'/></svg></div>
-        <p class="ticket-foot">Scan at the entrance</p>
     </div>
 </section>
 
 <section class="section" id="features">
     <div class="section-heading">
-        <div class="kicker">Everything in one place</div>
         <h2>Make More of Your Campus Life</h2>
         <p>From technical competitions to cultural celebrations, find the experiences that bring your campus together.</p>
     </div>
 
-    <div class="features">
-        <article class="feature-card">
-            <div class="icon-box">✦</div>
+    <div class="grid">
+        <article class="card glass">
+            <svg class="icon icon-lg" aria-hidden="true"><use href="icons.svg#calendar-days"/></svg>
             <h3>Discover Events</h3>
             <p>Explore campus activities, check event dates and venues, and find something worth being part of.</p>
-            <a class="text-link" href="events">Explore events <span>→</span></a>
+            <a class="btn small glass-strong" href="events">Explore events <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></a>
         </article>
 
-        <article class="feature-card">
-            <div class="icon-box">↗</div>
+        <article class="card glass">
+            <svg class="icon icon-lg" aria-hidden="true"><use href="icons.svg#ticket"/></svg>
             <h3>Register in Minutes</h3>
             <p>Choose your event and submit your student details through a simple, convenient registration form.</p>
-            <a class="text-link" href="#student-registration">Register now <span>→</span></a>
+            <a class="btn small glass-strong" href="#student-registration">Register now <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></a>
         </article>
 
-        <article class="feature-card">
-            <div class="icon-box">◎</div>
+        <article class="card glass">
+            <svg class="icon icon-lg" aria-hidden="true"><use href="icons.svg#settings-2"/></svg>
             <h3>Manage Campus Events</h3>
             <p>Give administrators a central place to add events, review event listings, and view student registrations.</p>
-            <a class="text-link" href="admin.html">Open admin panel <span>→</span></a>
+            <a class="btn small glass-strong" href="admin.html">Open admin panel <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></a>
         </article>
     </div>
 </section>
 
-<section class="section registration-section" id="student-registration">
+<section class="section" id="student-registration">
     <div class="section-heading">
-        <div class="kicker">Your next experience starts here</div>
         <h2>Save Your Spot</h2>
         <p>Complete the form below to register for an available campus event.</p>
     </div>
 
-    <div class="registration-layout">
+    <div class="registration-layout glass">
         <div class="registration-info">
-            <div class="icon-box">✦</div>
             <h2>Be Part of Something Bigger.</h2>
             <p>Great college memories start with showing up. Find your event and join the campus community.</p>
 
-            <div class="benefit"><span>✓</span> Instant QR ticket</div>
-            <div class="benefit"><span>✓</span> Automatic waitlist when an event is full</div>
-            <div class="benefit"><span>✓</span> Cancel any time before check-in</div>
+            <div class="benefits">
+                <div class="benefit"><svg class="icon" aria-hidden="true"><use href="icons.svg#check"/></svg> Instant QR ticket</div>
+                <div class="benefit"><svg class="icon" aria-hidden="true"><use href="icons.svg#check"/></svg> Automatic waitlist when an event is full</div>
+                <div class="benefit"><svg class="icon" aria-hidden="true"><use href="icons.svg#check"/></svg> Cancel any time before check-in</div>
+            </div>
+
+            <div class="ticket glass" aria-hidden="true">
+                <span class="tag ok">Seat confirmed</span>
+                <h3>HackSphere: 24-Hour Hackathon</h3>
+                <p>Innovation Lab, Block C</p>
+                <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 49 49' width='260' height='260' shape-rendering='crispEdges' ><rect width='49' height='49' fill='#fff'/><path d='M4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM13,4h1v1h-1zM14,4h1v1h-1zM16,4h1v1h-1zM17,4h1v1h-1zM19,4h1v1h-1zM21,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM29,4h1v1h-1zM32,4h1v1h-1zM34,4h1v1h-1zM38,4h1v1h-1zM39,4h1v1h-1zM40,4h1v1h-1zM41,4h1v1h-1zM42,4h1v1h-1zM43,4h1v1h-1zM44,4h1v1h-1zM4,5h1v1h-1zM10,5h1v1h-1zM12,5h1v1h-1zM13,5h1v1h-1zM15,5h1v1h-1zM16,5h1v1h-1zM19,5h1v1h-1zM22,5h1v1h-1zM23,5h1v1h-1zM24,5h1v1h-1zM25,5h1v1h-1zM30,5h1v1h-1zM31,5h1v1h-1zM32,5h1v1h-1zM33,5h1v1h-1zM38,5h1v1h-1zM44,5h1v1h-1zM4,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM20,6h1v1h-1zM21,6h1v1h-1zM22,6h1v1h-1zM24,6h1v1h-1zM27,6h1v1h-1zM29,6h1v1h-1zM30,6h1v1h-1zM32,6h1v1h-1zM35,6h1v1h-1zM38,6h1v1h-1zM40,6h1v1h-1zM41,6h1v1h-1zM42,6h1v1h-1zM44,6h1v1h-1zM4,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM13,7h1v1h-1zM15,7h1v1h-1zM19,7h1v1h-1zM21,7h1v1h-1zM22,7h1v1h-1zM23,7h1v1h-1zM25,7h1v1h-1zM28,7h1v1h-1zM29,7h1v1h-1zM30,7h1v1h-1zM31,7h1v1h-1zM33,7h1v1h-1zM36,7h1v1h-1zM38,7h1v1h-1zM40,7h1v1h-1zM41,7h1v1h-1zM42,7h1v1h-1zM44,7h1v1h-1zM4,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM15,8h1v1h-1zM17,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM25,8h1v1h-1zM27,8h1v1h-1zM30,8h1v1h-1zM31,8h1v1h-1zM32,8h1v1h-1zM35,8h1v1h-1zM38,8h1v1h-1zM40,8h1v1h-1zM41,8h1v1h-1zM42,8h1v1h-1zM44,8h1v1h-1zM4,9h1v1h-1zM10,9h1v1h-1zM15,9h1v1h-1zM20,9h1v1h-1zM22,9h1v1h-1zM26,9h1v1h-1zM27,9h1v1h-1zM31,9h1v1h-1zM32,9h1v1h-1zM35,9h1v1h-1zM36,9h1v1h-1zM38,9h1v1h-1zM44,9h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM12,10h1v1h-1zM14,10h1v1h-1zM16,10h1v1h-1zM18,10h1v1h-1zM20,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM26,10h1v1h-1zM28,10h1v1h-1zM30,10h1v1h-1zM32,10h1v1h-1zM34,10h1v1h-1zM36,10h1v1h-1zM38,10h1v1h-1zM39,10h1v1h-1zM40,10h1v1h-1zM41,10h1v1h-1zM42,10h1v1h-1zM43,10h1v1h-1zM44,10h1v1h-1zM14,11h1v1h-1zM16,11h1v1h-1zM18,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM24,11h1v1h-1zM25,11h1v1h-1zM28,11h1v1h-1zM29,11h1v1h-1zM30,11h1v1h-1zM31,11h1v1h-1zM32,11h1v1h-1zM33,11h1v1h-1zM34,11h1v1h-1zM35,11h1v1h-1zM36,11h1v1h-1zM4,12h1v1h-1zM6,12h1v1h-1zM8,12h1v1h-1zM10,12h1v1h-1zM14,12h1v1h-1zM15,12h1v1h-1zM18,12h1v1h-1zM19,12h1v1h-1zM21,12h1v1h-1zM22,12h1v1h-1zM23,12h1v1h-1zM24,12h1v1h-1zM25,12h1v1h-1zM27,12h1v1h-1zM28,12h1v1h-1zM29,12h1v1h-1zM30,12h1v1h-1zM31,12h1v1h-1zM33,12h1v1h-1zM36,12h1v1h-1zM40,12h1v1h-1zM43,12h1v1h-1zM4,13h1v1h-1zM6,13h1v1h-1zM7,13h1v1h-1zM8,13h1v1h-1zM9,13h1v1h-1zM12,13h1v1h-1zM16,13h1v1h-1zM18,13h1v1h-1zM21,13h1v1h-1zM22,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM28,13h1v1h-1zM32,13h1v1h-1zM33,13h1v1h-1zM36,13h1v1h-1zM37,13h1v1h-1zM40,13h1v1h-1zM41,13h1v1h-1zM42,13h1v1h-1zM5,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM11,14h1v1h-1zM12,14h1v1h-1zM13,14h1v1h-1zM14,14h1v1h-1zM16,14h1v1h-1zM18,14h1v1h-1zM19,14h1v1h-1zM22,14h1v1h-1zM28,14h1v1h-1zM29,14h1v1h-1zM33,14h1v1h-1zM34,14h1v1h-1zM38,14h1v1h-1zM42,14h1v1h-1zM44,14h1v1h-1zM4,15h1v1h-1zM5,15h1v1h-1zM8,15h1v1h-1zM9,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM13,15h1v1h-1zM17,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM23,15h1v1h-1zM24,15h1v1h-1zM25,15h1v1h-1zM28,15h1v1h-1zM29,15h1v1h-1zM30,15h1v1h-1zM31,15h1v1h-1zM32,15h1v1h-1zM33,15h1v1h-1zM36,15h1v1h-1zM40,15h1v1h-1zM4,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM10,16h1v1h-1zM11,16h1v1h-1zM12,16h1v1h-1zM16,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM22,16h1v1h-1zM23,16h1v1h-1zM25,16h1v1h-1zM27,16h1v1h-1zM28,16h1v1h-1zM29,16h1v1h-1zM33,16h1v1h-1zM34,16h1v1h-1zM35,16h1v1h-1zM36,16h1v1h-1zM38,16h1v1h-1zM41,16h1v1h-1zM44,16h1v1h-1zM5,17h1v1h-1zM6,17h1v1h-1zM11,17h1v1h-1zM12,17h1v1h-1zM13,17h1v1h-1zM16,17h1v1h-1zM19,17h1v1h-1zM20,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM25,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM28,17h1v1h-1zM31,17h1v1h-1zM33,17h1v1h-1zM35,17h1v1h-1zM36,17h1v1h-1zM42,17h1v1h-1zM43,17h1v1h-1zM4,18h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM9,18h1v1h-1zM10,18h1v1h-1zM13,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM18,18h1v1h-1zM19,18h1v1h-1zM20,18h1v1h-1zM21,18h1v1h-1zM26,18h1v1h-1zM27,18h1v1h-1zM28,18h1v1h-1zM29,18h1v1h-1zM34,18h1v1h-1zM35,18h1v1h-1zM36,18h1v1h-1zM38,18h1v1h-1zM43,18h1v1h-1zM5,19h1v1h-1zM6,19h1v1h-1zM8,19h1v1h-1zM11,19h1v1h-1zM12,19h1v1h-1zM13,19h1v1h-1zM16,19h1v1h-1zM20,19h1v1h-1zM23,19h1v1h-1zM25,19h1v1h-1zM26,19h1v1h-1zM28,19h1v1h-1zM31,19h1v1h-1zM33,19h1v1h-1zM34,19h1v1h-1zM36,19h1v1h-1zM38,19h1v1h-1zM39,19h1v1h-1zM43,19h1v1h-1zM44,19h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM10,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM16,20h1v1h-1zM18,20h1v1h-1zM24,20h1v1h-1zM26,20h1v1h-1zM27,20h1v1h-1zM32,20h1v1h-1zM34,20h1v1h-1zM35,20h1v1h-1zM38,20h1v1h-1zM39,20h1v1h-1zM43,20h1v1h-1zM4,21h1v1h-1zM11,21h1v1h-1zM12,21h1v1h-1zM13,21h1v1h-1zM15,21h1v1h-1zM17,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM23,21h1v1h-1zM24,21h1v1h-1zM26,21h1v1h-1zM27,21h1v1h-1zM29,21h1v1h-1zM31,21h1v1h-1zM32,21h1v1h-1zM34,21h1v1h-1zM35,21h1v1h-1zM38,21h1v1h-1zM41,21h1v1h-1zM43,21h1v1h-1zM44,21h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM9,22h1v1h-1zM10,22h1v1h-1zM13,22h1v1h-1zM18,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM30,22h1v1h-1zM31,22h1v1h-1zM32,22h1v1h-1zM33,22h1v1h-1zM37,22h1v1h-1zM38,22h1v1h-1zM40,22h1v1h-1zM41,22h1v1h-1zM42,22h1v1h-1zM44,22h1v1h-1zM4,23h1v1h-1zM9,23h1v1h-1zM11,23h1v1h-1zM13,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM24,23h1v1h-1zM27,23h1v1h-1zM29,23h1v1h-1zM30,23h1v1h-1zM32,23h1v1h-1zM35,23h1v1h-1zM39,23h1v1h-1zM41,23h1v1h-1zM44,23h1v1h-1zM5,24h1v1h-1zM7,24h1v1h-1zM9,24h1v1h-1zM10,24h1v1h-1zM13,24h1v1h-1zM15,24h1v1h-1zM20,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM28,24h1v1h-1zM30,24h1v1h-1zM31,24h1v1h-1zM32,24h1v1h-1zM36,24h1v1h-1zM37,24h1v1h-1zM38,24h1v1h-1zM40,24h1v1h-1zM41,24h1v1h-1zM42,24h1v1h-1zM44,24h1v1h-1zM4,25h1v1h-1zM8,25h1v1h-1zM9,25h1v1h-1zM14,25h1v1h-1zM15,25h1v1h-1zM17,25h1v1h-1zM18,25h1v1h-1zM20,25h1v1h-1zM21,25h1v1h-1zM22,25h1v1h-1zM23,25h1v1h-1zM25,25h1v1h-1zM28,25h1v1h-1zM30,25h1v1h-1zM32,25h1v1h-1zM33,25h1v1h-1zM36,25h1v1h-1zM37,25h1v1h-1zM38,25h1v1h-1zM40,25h1v1h-1zM42,25h1v1h-1zM43,25h1v1h-1zM44,25h1v1h-1zM5,26h1v1h-1zM8,26h1v1h-1zM10,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM16,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM21,26h1v1h-1zM22,26h1v1h-1zM34,26h1v1h-1zM36,26h1v1h-1zM38,26h1v1h-1zM43,26h1v1h-1zM44,26h1v1h-1zM4,27h1v1h-1zM5,27h1v1h-1zM6,27h1v1h-1zM12,27h1v1h-1zM13,27h1v1h-1zM14,27h1v1h-1zM17,27h1v1h-1zM21,27h1v1h-1zM23,27h1v1h-1zM25,27h1v1h-1zM26,27h1v1h-1zM27,27h1v1h-1zM28,27h1v1h-1zM29,27h1v1h-1zM30,27h1v1h-1zM32,27h1v1h-1zM33,27h1v1h-1zM34,27h1v1h-1zM35,27h1v1h-1zM36,27h1v1h-1zM40,27h1v1h-1zM42,27h1v1h-1zM44,27h1v1h-1zM5,28h1v1h-1zM9,28h1v1h-1zM10,28h1v1h-1zM11,28h1v1h-1zM12,28h1v1h-1zM14,28h1v1h-1zM16,28h1v1h-1zM17,28h1v1h-1zM20,28h1v1h-1zM21,28h1v1h-1zM22,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM28,28h1v1h-1zM29,28h1v1h-1zM31,28h1v1h-1zM33,28h1v1h-1zM36,28h1v1h-1zM38,28h1v1h-1zM39,28h1v1h-1zM40,28h1v1h-1zM42,28h1v1h-1zM43,28h1v1h-1zM6,29h1v1h-1zM7,29h1v1h-1zM8,29h1v1h-1zM9,29h1v1h-1zM15,29h1v1h-1zM18,29h1v1h-1zM22,29h1v1h-1zM25,29h1v1h-1zM28,29h1v1h-1zM29,29h1v1h-1zM32,29h1v1h-1zM39,29h1v1h-1zM43,29h1v1h-1zM5,30h1v1h-1zM7,30h1v1h-1zM10,30h1v1h-1zM11,30h1v1h-1zM16,30h1v1h-1zM21,30h1v1h-1zM24,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM32,30h1v1h-1zM33,30h1v1h-1zM37,30h1v1h-1zM39,30h1v1h-1zM40,30h1v1h-1zM42,30h1v1h-1zM43,30h1v1h-1zM4,31h1v1h-1zM5,31h1v1h-1zM6,31h1v1h-1zM11,31h1v1h-1zM12,31h1v1h-1zM15,31h1v1h-1zM18,31h1v1h-1zM20,31h1v1h-1zM23,31h1v1h-1zM24,31h1v1h-1zM25,31h1v1h-1zM26,31h1v1h-1zM28,31h1v1h-1zM29,31h1v1h-1zM30,31h1v1h-1zM31,31h1v1h-1zM33,31h1v1h-1zM36,31h1v1h-1zM37,31h1v1h-1zM38,31h1v1h-1zM39,31h1v1h-1zM43,31h1v1h-1zM44,31h1v1h-1zM6,32h1v1h-1zM8,32h1v1h-1zM9,32h1v1h-1zM10,32h1v1h-1zM15,32h1v1h-1zM16,32h1v1h-1zM17,32h1v1h-1zM18,32h1v1h-1zM24,32h1v1h-1zM26,32h1v1h-1zM27,32h1v1h-1zM29,32h1v1h-1zM32,32h1v1h-1zM33,32h1v1h-1zM35,32h1v1h-1zM37,32h1v1h-1zM39,32h1v1h-1zM41,32h1v1h-1zM43,32h1v1h-1zM7,33h1v1h-1zM8,33h1v1h-1zM9,33h1v1h-1zM11,33h1v1h-1zM12,33h1v1h-1zM15,33h1v1h-1zM18,33h1v1h-1zM20,33h1v1h-1zM21,33h1v1h-1zM23,33h1v1h-1zM24,33h1v1h-1zM27,33h1v1h-1zM29,33h1v1h-1zM30,33h1v1h-1zM31,33h1v1h-1zM32,33h1v1h-1zM35,33h1v1h-1zM37,33h1v1h-1zM42,33h1v1h-1zM4,34h1v1h-1zM8,34h1v1h-1zM9,34h1v1h-1zM10,34h1v1h-1zM12,34h1v1h-1zM15,34h1v1h-1zM16,34h1v1h-1zM19,34h1v1h-1zM22,34h1v1h-1zM23,34h1v1h-1zM24,34h1v1h-1zM25,34h1v1h-1zM30,34h1v1h-1zM31,34h1v1h-1zM32,34h1v1h-1zM33,34h1v1h-1zM41,34h1v1h-1zM44,34h1v1h-1zM5,35h1v1h-1zM15,35h1v1h-1zM17,35h1v1h-1zM18,35h1v1h-1zM21,35h1v1h-1zM22,35h1v1h-1zM24,35h1v1h-1zM27,35h1v1h-1zM29,35h1v1h-1zM30,35h1v1h-1zM32,35h1v1h-1zM35,35h1v1h-1zM37,35h1v1h-1zM38,35h1v1h-1zM40,35h1v1h-1zM4,36h1v1h-1zM7,36h1v1h-1zM9,36h1v1h-1zM10,36h1v1h-1zM16,36h1v1h-1zM17,36h1v1h-1zM20,36h1v1h-1zM22,36h1v1h-1zM23,36h1v1h-1zM28,36h1v1h-1zM30,36h1v1h-1zM31,36h1v1h-1zM36,36h1v1h-1zM37,36h1v1h-1zM38,36h1v1h-1zM39,36h1v1h-1zM40,36h1v1h-1zM44,36h1v1h-1zM12,37h1v1h-1zM14,37h1v1h-1zM15,37h1v1h-1zM16,37h1v1h-1zM17,37h1v1h-1zM18,37h1v1h-1zM19,37h1v1h-1zM22,37h1v1h-1zM23,37h1v1h-1zM25,37h1v1h-1zM27,37h1v1h-1zM28,37h1v1h-1zM30,37h1v1h-1zM31,37h1v1h-1zM33,37h1v1h-1zM35,37h1v1h-1zM36,37h1v1h-1zM40,37h1v1h-1zM42,37h1v1h-1zM44,37h1v1h-1zM4,38h1v1h-1zM5,38h1v1h-1zM6,38h1v1h-1zM7,38h1v1h-1zM8,38h1v1h-1zM9,38h1v1h-1zM10,38h1v1h-1zM17,38h1v1h-1zM20,38h1v1h-1zM21,38h1v1h-1zM26,38h1v1h-1zM27,38h1v1h-1zM28,38h1v1h-1zM29,38h1v1h-1zM34,38h1v1h-1zM36,38h1v1h-1zM38,38h1v1h-1zM40,38h1v1h-1zM43,38h1v1h-1zM44,38h1v1h-1zM4,39h1v1h-1zM10,39h1v1h-1zM13,39h1v1h-1zM16,39h1v1h-1zM17,39h1v1h-1zM18,39h1v1h-1zM23,39h1v1h-1zM25,39h1v1h-1zM26,39h1v1h-1zM28,39h1v1h-1zM31,39h1v1h-1zM33,39h1v1h-1zM34,39h1v1h-1zM36,39h1v1h-1zM40,39h1v1h-1zM42,39h1v1h-1zM4,40h1v1h-1zM6,40h1v1h-1zM7,40h1v1h-1zM8,40h1v1h-1zM10,40h1v1h-1zM12,40h1v1h-1zM13,40h1v1h-1zM14,40h1v1h-1zM17,40h1v1h-1zM18,40h1v1h-1zM19,40h1v1h-1zM20,40h1v1h-1zM24,40h1v1h-1zM26,40h1v1h-1zM27,40h1v1h-1zM28,40h1v1h-1zM32,40h1v1h-1zM34,40h1v1h-1zM35,40h1v1h-1zM36,40h1v1h-1zM37,40h1v1h-1zM38,40h1v1h-1zM39,40h1v1h-1zM40,40h1v1h-1zM42,40h1v1h-1zM43,40h1v1h-1zM44,40h1v1h-1zM4,41h1v1h-1zM6,41h1v1h-1zM7,41h1v1h-1zM8,41h1v1h-1zM10,41h1v1h-1zM15,41h1v1h-1zM16,41h1v1h-1zM18,41h1v1h-1zM23,41h1v1h-1zM24,41h1v1h-1zM25,41h1v1h-1zM26,41h1v1h-1zM28,41h1v1h-1zM29,41h1v1h-1zM32,41h1v1h-1zM34,41h1v1h-1zM35,41h1v1h-1zM36,41h1v1h-1zM37,41h1v1h-1zM40,41h1v1h-1zM41,41h1v1h-1zM43,41h1v1h-1zM44,41h1v1h-1zM4,42h1v1h-1zM6,42h1v1h-1zM7,42h1v1h-1zM8,42h1v1h-1zM10,42h1v1h-1zM12,42h1v1h-1zM13,42h1v1h-1zM15,42h1v1h-1zM16,42h1v1h-1zM18,42h1v1h-1zM19,42h1v1h-1zM20,42h1v1h-1zM23,42h1v1h-1zM24,42h1v1h-1zM25,42h1v1h-1zM26,42h1v1h-1zM28,42h1v1h-1zM29,42h1v1h-1zM30,42h1v1h-1zM35,42h1v1h-1zM39,42h1v1h-1zM40,42h1v1h-1zM41,42h1v1h-1zM42,42h1v1h-1zM44,42h1v1h-1zM4,43h1v1h-1zM10,43h1v1h-1zM13,43h1v1h-1zM16,43h1v1h-1zM17,43h1v1h-1zM20,43h1v1h-1zM21,43h1v1h-1zM24,43h1v1h-1zM25,43h1v1h-1zM26,43h1v1h-1zM28,43h1v1h-1zM29,43h1v1h-1zM30,43h1v1h-1zM33,43h1v1h-1zM34,43h1v1h-1zM35,43h1v1h-1zM36,43h1v1h-1zM38,43h1v1h-1zM39,43h1v1h-1zM41,43h1v1h-1zM43,43h1v1h-1zM4,44h1v1h-1zM5,44h1v1h-1zM6,44h1v1h-1zM7,44h1v1h-1zM8,44h1v1h-1zM9,44h1v1h-1zM10,44h1v1h-1zM12,44h1v1h-1zM13,44h1v1h-1zM14,44h1v1h-1zM15,44h1v1h-1zM17,44h1v1h-1zM20,44h1v1h-1zM21,44h1v1h-1zM22,44h1v1h-1zM23,44h1v1h-1zM25,44h1v1h-1zM28,44h1v1h-1zM29,44h1v1h-1zM33,44h1v1h-1zM35,44h1v1h-1zM36,44h1v1h-1zM39,44h1v1h-1zM40,44h1v1h-1zM41,44h1v1h-1zM42,44h1v1h-1zM43,44h1v1h-1zM44,44h1v1h-1z'/></svg>
+                <p>Scan at the entrance</p>
+            </div>
         </div>
 
         <div class="registration-card">
@@ -724,8 +129,8 @@ footer p {
                     </select>
                 </div>
 
-                <button type="submit" class="btn btn-primary submit-btn">
-                    Submit Registration &nbsp; →
+                <button type="submit" class="btn wide">
+                    Submit Registration <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg>
                 </button>
 
                 <p class="note">Demo data resets regularly.</p>
@@ -734,19 +139,26 @@ footer p {
     </div>
 </section>
 
-<footer>
-    <a href="index.html" class="logo">Campus<span>Connect.</span></a>
-    <p>Bringing students, ideas and campus experiences together.</p>
-
-    <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="events">Events</a>
-        <a href="#features">About</a>
-        <a href="admin.html">Admin</a>
+<section class="scene">
+    <video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261218_054310_26f090bf-bf97-45b6-bcc1-47d82c746564.mp4" autoplay loop muted playsinline aria-hidden="true" tabindex="-1"></video>
+    <div>
+        <h2>Your next big thing starts here.</h2>
+        <p>Bringing students, ideas and campus experiences together. Pick an event, save your seat and get your QR ticket straight away.</p>
+        <div class="actions">
+            <a class="btn glass-strong" href="events">Explore Events <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></a>
+            <a class="btn" href="#student-registration">Save Your Spot <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-up-right"/></svg></a>
+        </div>
+        <footer class="footer-bar">
+            <p>&copy; 2026 Campus Connect. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="events">Events</a>
+                <a href="#features">About</a>
+                <a href="admin.html">Admin</a>
+            </div>
+        </footer>
     </div>
-
-    <p style="margin-top:22px;">© 2026 Campus Connect. All rights reserved.</p>
-</footer>
+</section>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {

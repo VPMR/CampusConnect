@@ -35,60 +35,27 @@ public class ViewRegistrationsServlet extends HttpServlet {
 
             out.println("""
                 <!DOCTYPE html>
-                <html>
+                <html lang="en">
                 <head>
                 <meta charset="UTF-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1">
                 <title>Student Registrations - Campus Connect</title>
-                <style>
-                body {
-                    font-family: Arial, sans-serif;
-                    background: #f4f6ff;
-                    color: #20243a;
-                    margin: 0;
-                    padding: 25px;
-                }
-                .container {
-                    max-width: 1100px;
-                    margin: auto;
-                }
-                h1 { color: #5146e5; }
-                .table-wrap {
-                    overflow-x: auto;
-                    background: white;
-                    padding: 15px;
-                    border-radius: 12px;
-                    box-shadow: 0 4px 18px #0001;
-                }
-                table {
-                    border-collapse: collapse;
-                    width: 100%;
-                    background: white;
-                }
-                th, td {
-                    padding: 12px;
-                    border-bottom: 1px solid #eee;
-                    text-align: left;
-                    white-space: nowrap;
-                }
-                th {
-                    background: #5146e5;
-                    color: white;
-                }
-                tr:hover { background: #f7f7ff; }
-                a {
-                    display: inline-block;
-                    margin: 12px 0;
-                    color: #5146e5;
-                }
-                </style>
+                <link rel="preconnect" href="https://fonts.googleapis.com">
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:wght@300;400;500;600&display=swap">
+                <link rel="stylesheet" href="style.css">
                 </head>
                 <body>
-                <div class="container">
+                <nav class="glass-strong simple">
+                    <a href="index.html" class="logo">CampusConnect.</a>
+                    <div class="links">
+                        <a href="admin.html">Admin Dashboard</a>
+                    </div>
+                </nav>
+                <main class="admin-main">
                 <h1>Student Registrations</h1>
                 <p>Campus Connect - Admin Dashboard</p>
-                <a href="admin.html">Back to Admin</a>
-                <div class="table-wrap">
+                <div class="table-wrap glass"><div class="table-scroll">
                 <table>
                 <thead><tr>
                 <th>ID</th><th>Student Name</th><th>Roll Number</th>
@@ -117,9 +84,9 @@ public class ViewRegistrationsServlet extends HttpServlet {
                 out.println("<tr><td colspan='7'>No registrations found.</td></tr>");
             }
 
-            out.println("</tbody></table></div>");
+            out.println("</tbody></table></div></div>");
             out.println("<p>Total registrations: " + count + "</p>");
-            out.println("</div></body></html>");
+            out.println("</main></body></html>");
 
         } catch (SQLException e) {
             log("Could not load student registrations", e);
