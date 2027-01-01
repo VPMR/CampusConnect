@@ -6,69 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Event | Campus Connect</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            margin: 0;
-            padding: 30px;
-        }
-
-        .container {
-            max-width: 550px;
-            margin: 30px auto;
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px #0001;
-        }
-
-        h1 {
-            color: #1d4ed8;
-            text-align: center;
-        }
-
-        label {
-            display: block;
-            margin-top: 15px;
-            font-weight: bold;
-        }
-
-        input, textarea {
-            box-sizing: border-box;
-            width: 100%;
-            padding: 11px;
-            margin-top: 7px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-        }
-
-        button {
-            width: 100%;
-            margin-top: 22px;
-            padding: 12px;
-            background: #1d4ed8;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #1e40af;
-        }
-
-        a {
-            display: block;
-            text-align: center;
-            margin-top: 18px;
-        }
-    </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <div class="container">
+<nav class="glass-strong simple">
+    <a href="index.html" class="logo">CampusConnect.</a>
+    <div class="links">
+        <a href="admin.html">Admin Dashboard</a>
+    </div>
+</nav>
+    <main class="panel glass">
         <h1>Add Campus Event</h1>
 
         <form action="add-event" method="post">
@@ -91,11 +42,13 @@
             <label for="capacity">Seats (leave blank for unlimited)</label>
             <input type="number" id="capacity" name="capacity" min="1">
 
-            <button type="submit">Save Event</button>
+            <button type="submit" class="btn wide">Save Event</button>
         </form>
 
-        <a href="events">View All Events</a>
-        <a href="index.html">Back to Home</a>
-    </div>
+        <div class="panel-links">
+            <a href="events">View All Events</a>
+            <a href="index.html">Back to Home</a>
+        </div>
+    </main>
 </body>
 </html>

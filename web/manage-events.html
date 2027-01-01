@@ -5,61 +5,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Events | Campus Connect</title>
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            padding: 25px;
-            font-family: Arial, sans-serif;
-            background: #f0f5ff;
-            color: #1e293b;
-        }
-        .container {
-            max-width: 1100px;
-            margin: 20px auto;
-            padding: 25px;
-            background: white;
-            border-radius: 14px;
-            box-shadow: 0 5px 20px #00000010;
-            overflow-x: auto;
-        }
-        h1 { color: #123c69; }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
-        th, td {
-            padding: 12px;
-            border-bottom: 1px solid #e2e8f0;
-            text-align: left;
-        }
-        th { background: #123c69; color: white; }
-        .btn {
-            display: inline-block;
-            padding: 8px 12px;
-            margin: 2px;
-            border: 0;
-            border-radius: 6px;
-            text-decoration: none;
-            cursor: pointer;
-            color: white;
-        }
-        .edit { background: #2563eb; }
-        .delete { background: #dc2626; }
-        .back { color: #123c69; }
-        #message { margin-top: 15px; }
-    </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="container">
+<nav class="glass-strong simple">
+    <a href="index.html" class="logo">CampusConnect.</a>
+    <div class="links">
+        <a href="admin.html">Admin Dashboard</a>
+    </div>
+</nav>
+
+<main class="admin-main">
     <h1>Manage Events</h1>
     <p>View, edit, or delete events stored in the database.</p>
-    <a class="back" href="admin.html">← Back to Admin Dashboard</a>
-
+    
     <p id="message">Loading events...</p>
 
-    <table>
+    <div class="table-wrap glass"><div class="table-scroll"><table>
         <thead>
         <tr>
             <th>ID</th>
@@ -71,8 +36,8 @@
         </tr>
         </thead>
         <tbody id="eventRows"></tbody>
-    </table>
-</div>
+    </table></div></div>
+</main>
 
 <script>
 async function loadEvents() {
@@ -126,13 +91,13 @@ async function loadEvents() {
             const actions = document.createElement("td");
 
             const edit = document.createElement("a");
-            edit.className = "btn edit";
+            edit.className = "btn small glass-strong";
             edit.href = "edit-event.html?id=" + encodeURIComponent(id);
             edit.textContent = "Edit";
 
             const del = document.createElement("button");
             del.type = "button";
-            del.className = "btn delete";
+            del.className = "btn small glass-strong danger";
             del.textContent = "Delete";
 
             del.addEventListener("click", async function () {

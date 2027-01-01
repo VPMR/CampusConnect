@@ -50,7 +50,7 @@ public class TicketServlet extends HttpServlet {
                 body += "<form method='post' action='ticket' onsubmit=\""
                     + "return confirm('Give up your place?')\">"
                     + "<input type='hidden' name='code' value='"
-                    + Page.escape(code) + "'><button class='plain'>"
+                    + Page.escape(code) + "'><button class='btn glass-strong danger'>"
                     + "Cancel my registration</button></form>";
             }
             Page.send(response, 200, "Your ticket", body);

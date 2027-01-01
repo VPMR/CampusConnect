@@ -13,7 +13,7 @@ public class CheckInServlet extends HttpServlet {
     private static final String FORM =
         "<form method='get' action='check-in'><input name='code' "
         + "placeholder='Ticket code' aria-label='Ticket code' required>"
-        + "<button>Find ticket</button></form>"
+        + "<button class='btn'>Find ticket</button></form>"
         + "<p class='muted'><a href='admin.html'>Admin dashboard</a></p>";
 
     private final RegistrationService service = new RegistrationService();
@@ -50,7 +50,7 @@ public class CheckInServlet extends HttpServlet {
                 body += "<form method='post' action='check-in'><input "
                     + "type='hidden' name='code' value='"
                     + Page.escape(t.code())
-                    + "'><button>Check in</button></form>";
+                    + "'><button class='btn'>Check in</button></form>";
             }
             Page.send(response, 200, "Check-in", body);
         } catch (SQLException e) {
